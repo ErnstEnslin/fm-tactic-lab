@@ -1,0 +1,37 @@
+@import "tailwindcss" source("../");
+
+@theme {
+  --color-background: #0b1017;
+  --color-card: #141c26;
+  --color-sidebar: var(--color-card);
+  --color-muted: #1a2531;
+  --color-border: #263342;
+  --color-foreground: #f1f5f9;
+  --color-muted-foreground: #94a3b8;
+  --color-primary: #22c55e;
+  --color-primary-foreground: var(--color-background);
+  /* Series colours distinguish observations from expectations. A higher
+     observation can still be worse, as with goals conceded. */
+  --color-actual: var(--color-primary);
+  --color-expected: #38bdf8;
+  --color-negative: #f87171;
+  --color-warning: #fbbf24;
+  --color-ring: #7dd3fc;
+  --color-series-3: #c4b5fd;
+}
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    @apply bg-background text-foreground text-sm tabular-nums;
+    color-scheme: dark;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
