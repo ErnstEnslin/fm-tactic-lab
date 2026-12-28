@@ -1,4 +1,6 @@
 import { Brand, Drawer, Navigation } from "@/components/layout/navigation";
+import "@fontsource/anton/latin-400.css";
+import "@fontsource/fraunces/latin-900.css";
 import "./globals.css";
 
 export const metadata = {
@@ -23,31 +25,23 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        <aside className="fixed inset-y-0 hidden w-60 overflow-auto border-r bg-sidebar px-4 py-3 xl:block">
-          <Brand />
-          <Navigation />
-        </aside>
-
-        <div className="flex min-h-dvh flex-col xl:ml-60">
-          <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background px-4 sm:px-8">
-            <div className="xl:hidden">
-              <Brand />
+        <div className="mx-auto flex min-h-dvh max-w-450 flex-col px-4 sm:px-8">
+          <header className="sticky top-0 z-10 flex h-17 items-center justify-between gap-12 border-b-5 border-double border-foreground bg-background xl:h-20">
+            <Brand />
+            <div className="hidden grow xl:block">
+              <Navigation />
             </div>
 
             <div className="xl:hidden">
               <Drawer />
             </div>
-
-            <span className="hidden font-medium text-muted-foreground xl:block">
-              Football simulation research
-            </span>
           </header>
 
           {/* The skip link can focus main without adding a stop to the Tab order. */}
           <main
             tabIndex={-1}
             id="main"
-            className="mx-auto w-full max-w-375 flex-1 scroll-mt-16 p-4 sm:p-8"
+            className="w-full flex-1 scroll-mt-20 py-6"
           >
             {children}
           </main>

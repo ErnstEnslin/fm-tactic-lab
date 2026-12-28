@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { researchUrl } from "@/lib/research-url";
 import {
   Research,
@@ -8,7 +9,6 @@ import {
   type Query,
 } from "@/components/analytics/research";
 import { StatCard } from "@/components/analytics/metrics";
-import { Card } from "@/components/ui/card";
 import { Performance } from "@/components/analytics/performance";
 import {
   overview,
@@ -90,10 +90,7 @@ function Dashboard({ data, f }: { data: Dataset; f: Filters }) {
   });
   return (
     <>
-      <section
-        aria-label="Project totals"
-        className="grid gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4"
-      >
+      <section aria-label="Project totals" className="scoreboard">
         <StatCard
           label="Baseline final points"
           value={finalBaseline.mean === null ? "—" : format(finalBaseline.mean)}
@@ -111,8 +108,8 @@ function Dashboard({ data, f }: { data: Dataset; f: Filters }) {
         <StatCard
           label="Finished runs"
           variant="neutral"
-          value={finished}
-          caption={"Of " + runs.length + " runs · completed or sacked"}
+          value={finished + "/" + runs.length}
+          caption="Completed or sacked"
         />
         <StatCard
           label="Configurations"
@@ -121,30 +118,49 @@ function Dashboard({ data, f }: { data: Dataset; f: Filters }) {
           caption={"With runs · " + configurations.length + " total"}
         />
       </section>
-      <section className="grid gap-5 lg:grid-cols-3">
-        <Card className="min-w-0 space-y-4 lg:col-span-2">
+      <section className="border-b border-paper pb-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <h2>Performance by run</h2>
           <Controls slug={project.slug} f={f} />
-          <p aria-live="polite" className="text-muted-foreground">
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+          <span>
+            <span className="mr-2 inline-block h-3 w-5 bg-series-3" />
+            Baseline *
+          </span>
+          <span>
+            <span
+              className={
+                metric.startsWith("x")
+                  ? "mr-2 inline-block h-3 w-5 bg-expected"
+                  : "mr-2 inline-block h-3 w-5 bg-actual"
+              }
+            />
+            Other configurations
+          </span>
+          {rows.some((r) => r.dismissal) && (
+            <span>
+              † Post-dismissal {f.excluded ? "(display only)" : "(excluded)"}
+            </span>
+          )}
+          <p aria-live="polite" className="text-muted-foreground sm:ml-auto">
             {stage} · {label} ({metric.includes("points") ? "points" : "goals"})
             · {count} of {runs.length} runs
           </p>
-          {count ? (
-            <Performance rows={rows} unit={label} stage={stage} />
-          ) : (
-            <p>No recorded values match this selection.</p>
-          )}
-          <p className="text-xs text-muted-foreground">
-            Run number · <span className="text-series-3">* Baseline</span>{" "}
-            {rows.some((r) => r.label.endsWith("†")) && (
-              <>
-                · † Post-dismissal totals{" "}
-                {f.excluded ? "shown for context only" : "excluded"}
-              </>
-            )}
+        </div>
+        {count ? (
+          <Performance rows={rows} unit={label} stage={stage} />
+        ) : (
+          <p>No recorded values match this selection.</p>
+        )}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p>
+            {checkpoint === "final"
+              ? "Only completed runs count towards final comparisons."
+              : "January includes observations before or at dismissal."}
           </p>
-          <details>
-            <summary className="cursor-pointer py-3 font-medium text-primary">
+          <details className="min-w-0 open:w-full">
+            <summary className="cursor-pointer py-2 font-semibold underline underline-offset-4">
               View data table
             </summary>
             <RunTable
@@ -154,86 +170,95 @@ function Dashboard({ data, f }: { data: Dataset; f: Filters }) {
               f={f}
             />
           </details>
-        </Card>
-        <Card className="space-y-4">
-          <h2>Baseline summary</h2>
-          <p>{baseline?.config.name}</p>
-          <div className="rounded-lg bg-muted p-4">
-            <p className="text-muted-foreground">
-              {stage} · Mean {label}
-            </p>
-            <p className="my-2 text-3xl font-semibold text-series-3">
-              {baseline?.n ? format(baseline.mean) : "Baseline unavailable"}
-            </p>
-            {baseline && <p>{coverage(baseline, metric)}</p>}
-          </div>
-          <p className="leading-6 text-muted-foreground">
-            Final means include completed runs only. January includes
-            observations recorded before or at dismissal.
-          </p>
-          <p className="leading-6 text-muted-foreground">
-            Missing values are omitted. Match counts are unavailable, so totals
-            cannot be compared per match.
-          </p>
-        </Card>
-      </section>
-      <Card>
-        <h2>Configuration results</h2>
-        <p className="my-2 text-muted-foreground">
-          {stage} · Mean {label} minus baseline ·{" "}
-          {lowerBetter(metric) ? "Lower" : "Higher"} is better. Differences do
-          not establish cause.
-        </p>
-        <Table
-          title="Configuration results"
-          columns={[
-            "Configuration",
-            "Run status",
-            "Sample",
-            "Mean " + label,
-            "Delta",
-          ]}
-        >
-          {groups.map((g) => (
-            <tr key={g.config.id}>
-              <th scope="row" className="configuration">
-                {g.config.name}
-                {g.config.is_baseline ? " *" : ""}
-              </th>
-              <td>
-                {Array.from(
-                  new Set(g.runs.map((r) => statuses[r.status])),
-                ).join(", ") || "No runs"}
-              </td>
-              <td>{coverage(g, metric)}</td>
-              <td>{format(g.mean)}</td>
-              <td
-                className={
-                  !g.delta
-                    ? ""
-                    : g.delta < 0 === lowerBetter(metric)
-                      ? "text-primary"
-                      : "text-negative"
-                }
-              >
-                {signed(g.delta)}
-              </td>
-            </tr>
-          ))}
-        </Table>
-      </Card>
-      <Card>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2>Recent runs</h2>
-          <Link href={url}>All experiments →</Link>
         </div>
-        <RunTable
-          title="Recent runs"
-          slug={project.slug}
-          runs={runs.slice(0, 5)}
-          f={{ ...f, excluded: undefined }}
-        />
-      </Card>
+      </section>
+      <div className="grid gap-6 xl:grid-cols-[1.25fr_1fr]">
+        <section className="results">
+          <h2>Configuration results</h2>
+          <p className="my-2 text-muted-foreground">
+            {stage} · Mean {label} minus baseline ·{" "}
+            {lowerBetter(metric) ? "Lower" : "Higher"} is better.
+          </p>
+          <Table
+            title="Configuration results"
+            columns={["Configuration", "Mean " + label, "Delta"]}
+          >
+            {groups.map((g) => (
+              <tr key={g.config.id}>
+                <th scope="row" className="configuration">
+                  {g.config.name}
+                  {g.config.is_baseline ? " *" : ""}
+                  <span className="block text-xs font-normal text-muted-foreground">
+                    {Array.from(
+                      new Set(g.runs.map((r) => statuses[r.status])),
+                    ).join(", ") || "No runs"}
+                  </span>
+                  <span className="block text-xs font-normal text-muted-foreground">
+                    {coverage(g, metric)}
+                  </span>
+                </th>
+                <td>
+                  {g.mean === null ? (
+                    <>
+                      <span aria-hidden="true">—</span>
+                      <span className="sr-only">Not recorded</span>
+                    </>
+                  ) : (
+                    format(g.mean)
+                  )}
+                </td>
+                <td
+                  className={
+                    !g.delta
+                      ? ""
+                      : g.delta < 0 === lowerBetter(metric)
+                        ? "text-positive"
+                        : "text-negative"
+                  }
+                >
+                  {signed(g.delta)}
+                </td>
+              </tr>
+            ))}
+          </Table>
+        </section>
+        <div className="min-w-0 space-y-6 xl:border-l xl:pl-6">
+          <section className="space-y-3">
+            <h2>Baseline summary</h2>
+            <p>{baseline?.config.name}</p>
+            <div className="rounded-lg bg-muted p-4">
+              <p className="text-muted-foreground">
+                {stage} · Mean {label}
+              </p>
+              <p className="my-2 text-3xl font-semibold text-series-3">
+                {baseline?.n ? format(baseline.mean) : "Baseline unavailable"}
+              </p>
+              {baseline && <p>{coverage(baseline, metric)}</p>}
+            </div>
+            <p className="leading-6 text-muted-foreground">
+              Differences do not establish cause.
+            </p>
+            <p className="leading-6 text-muted-foreground">
+              Missing values are omitted. Match counts are unavailable, so
+              totals cannot be compared per match.
+            </p>
+          </section>
+          <section className="results border-t pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2>Recent runs</h2>
+              <Link className="inline-flex items-center gap-1" href={url}>
+                All experiments <ArrowUpRight size={16} />
+              </Link>
+            </div>
+            <RunTable
+              title="Recent runs"
+              slug={project.slug}
+              runs={runs.slice(0, 5)}
+              f={{ ...f, excluded: undefined }}
+            />
+          </section>
+        </div>
+      </div>
     </>
   );
 }

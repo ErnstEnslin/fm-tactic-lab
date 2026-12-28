@@ -7,7 +7,6 @@ import { usePathname, useSearchParams } from "next/navigation";
 import {
   BookOpen,
   ChartNoAxesColumn,
-  FlaskConical,
   Info,
   LayoutDashboard,
   LogIn,
@@ -33,16 +32,13 @@ const links = [
 
 export function Brand() {
   return (
-    <div className="flex h-11 items-center gap-2.5 text-lg font-bold tracking-tight">
-      <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground">
-        <FlaskConical size={22} />
-      </span>
+    <div className="ml-1 -skew-x-12 whitespace-nowrap font-display text-2xl uppercase text-paper sm:text-4xl">
       FM Tactic Lab
     </div>
   );
 }
 
-/** Drawer links close the sheet on activation. Desktop links stay in the sidebar. */
+/** Drawer links close the sheet on activation. The masthead stays in place. */
 export function Navigation({ drawer = false }: { drawer?: boolean }) {
   return (
     <Suspense>
@@ -55,7 +51,14 @@ function Links({ drawer }: { drawer: boolean }) {
   // Derive selection from the router so Back and Forward also update the highlight.
   const path = usePathname();
   return (
-    <nav aria-label="Main" className="mt-8 space-y-1">
+    <nav
+      aria-label="Main"
+      className={
+        drawer
+          ? "mt-8 space-y-1"
+          : "flex items-center justify-between text-base"
+      }
+    >
       {links.map(({ href, label, icon: Icon }) => {
         const active = isActiveRoute(path, href);
         const link = (
@@ -66,19 +69,22 @@ function Links({ drawer }: { drawer: boolean }) {
                 : href
             }
             aria-current={active ? "page" : undefined}
-            className="flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium text-muted-foreground hover:bg-muted hover:text-foreground aria-[current]:bg-primary/10 aria-[current]:text-primary"
+            className="flex min-h-11 items-center gap-3 px-4 font-semibold hover:bg-muted aria-[current]:bg-primary aria-[current]:text-primary-foreground"
           >
-            <Icon size={18} />
+            {drawer && <Icon size={18} />}
             {label}
-            {active && (
-              <span className="ml-auto size-1.5 rounded-full bg-primary" />
-            )}
           </Link>
         );
         return (
           <div
             key={href}
-            className={href === "/login" ? "mt-6 border-t pt-5" : ""}
+            className={
+              href === "/login"
+                ? drawer
+                  ? "mt-6 border-t pt-5"
+                  : "border-l pl-6"
+                : ""
+            }
           >
             {drawer ? <SheetClose asChild>{link}</SheetClose> : link}
           </div>

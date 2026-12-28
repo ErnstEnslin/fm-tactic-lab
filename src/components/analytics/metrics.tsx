@@ -1,6 +1,5 @@
 import { statuses } from "@/lib/domain/metrics";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { History, TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +26,7 @@ export function StatusBadge({ status }: { status: keyof typeof statuses }) {
         status === "sacked"
           ? "text-warning"
           : status === "completed"
-            ? "text-primary"
+            ? "text-positive"
             : ""
       }
     >
@@ -75,16 +74,14 @@ export function StatCard({
   variant = "actual",
 }: StatCardProps) {
   return (
-    <Card className="p-4">
-      <h3 className="text-muted-foreground">{label}</h3>
-
-      <div
-        className={cn("my-2 text-3xl font-semibold", variantClasses[variant])}
-      >
+    <div>
+      <div className={cn("figure", variantClasses[variant])}>
         <MetricValue value={value} />
       </div>
-
-      <p className="text-xs text-muted-foreground">{caption}</p>
-    </Card>
+      <div>
+        <p className="font-semibold sm:text-base">{label}</p>
+        <p className="text-xs">{caption}</p>
+      </div>
+    </div>
   );
 }

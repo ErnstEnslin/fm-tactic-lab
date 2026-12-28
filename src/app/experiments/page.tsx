@@ -5,7 +5,7 @@ import {
   type Query,
 } from "@/components/analytics/research";
 import { filterRuns } from "@/lib/domain/metrics";
-import { Card } from "@/components/ui/card";
+
 export const metadata = { title: "Experiments" };
 export default function Experiments({ searchParams }: { searchParams: Query }) {
   return (
@@ -14,7 +14,7 @@ export default function Experiments({ searchParams }: { searchParams: Query }) {
         const f = { ...filters, excluded: undefined };
         const results = filterRuns(runs, f);
         return (
-          <Card className="space-y-5">
+          <section className="results space-y-5 border-t border-paper pt-5">
             <Controls experiments f={f} slug={project.slug} />
             <p role="status" className="text-muted-foreground">
               {results.length
@@ -32,7 +32,7 @@ export default function Experiments({ searchParams }: { searchParams: Query }) {
                 f={f}
               />
             )}
-          </Card>
+          </section>
         );
       }}
     </Research>

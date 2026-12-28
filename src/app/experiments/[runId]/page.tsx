@@ -49,7 +49,7 @@ export default async function Detail({
         <ProvenanceBadge source={data.project.provenance} />
         {data.project.title}
       </div>
-      <h1 className="text-3xl font-semibold">
+      <h1 className="text-3xl text-paper sm:text-5xl">
         Run {run.run_number} · {run.name}
       </h1>
       <div className="flex flex-wrap items-center gap-3">
@@ -64,7 +64,10 @@ export default async function Detail({
         {(["january", "final"] as const).map((stage) => {
           const c = run.checkpoints.find((o) => o.checkpoint_type === stage);
           return (
-            <Card key={stage}>
+            <Card
+              key={stage}
+              className="rounded-none border-x-0 border-t-paper"
+            >
               <h2>{checkpoints[stage]}</h2>
               {!c ? (
                 <p className="mt-3 text-muted-foreground">Not recorded</p>
@@ -105,7 +108,7 @@ export default async function Detail({
           );
         })}
       </div>
-      <Card>
+      <Card className="rounded-none border-x-0 border-t-paper">
         <h2>Experiment notes</h2>
         <dl>
           {Object.entries(notes).map(([label, value]) => (

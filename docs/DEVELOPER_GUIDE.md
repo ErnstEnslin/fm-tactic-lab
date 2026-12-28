@@ -23,11 +23,15 @@ If VS Code cannot find npm after installing a version manager, reopen VS Code an
 
 ## Trace a request to the overview
 
-1. [RootLayout](../src/app/layout.tsx) provides the sidebar, mobile header, main landmark and footer. Next.js supplies the active page through `children`. The skip link targets `#main`, which accepts focus without joining the normal Tab sequence.
+1. [RootLayout](../src/app/layout.tsx) provides the horizontal masthead, mobile drawer, main landmark and footer. Next.js supplies the active page through `children`. The skip link targets `#main`, which accepts focus without joining the normal Tab sequence.
 2. [Research](../src/components/analytics/research.tsx) resolves the project from published slugs. The default is `brentford-fm27`. [LiveFilters](../src/components/analytics/live-filters.tsx) reads the whole form when a dropdown or checkbox changes and pushes the URL without scrolling. A pending message appears while the server recalculates. Back and Forward restore the controls without remounting them. Without JavaScript a native GET button remains available. Try [January xPTS](http://localhost:3000/?checkpoint=january&metric=xpoints). The baseline has two values across four runs.
 3. The [repository](../src/lib/data/projects.ts) uses fresh anonymous reads even during an owner session. The hosted publication covers all 92 records, including nested notes and source references. Future additions to a published project are public too. Never put private material there.
 4. [Domain functions](../src/lib/domain/metrics.ts) filter by project and eligibility before calculating means and deltas. The [overview](../src/app/page.tsx) keeps final KPIs fixed and sends only per-run chart fields to [Recharts](../src/components/analytics/performance.tsx). Tooltips lead with the recorded configuration name. Run number and status distinguish repeated trials, followed by checkpoint, result and relevant caveats. The native disclosure opens the equivalent table. The optional dismissal control affects just this pair.
 5. [Experiments](../src/app/experiments/page.tsx) combines search, status and sorting on the server. Nulls sort last both ways. Search waits 300 ms after typing and replaces the current history entry. Enter submits immediately. Changing a dropdown includes the latest search text. Switching project keeps the filters, while Clear resets them within that project. The [detail page](../src/app/experiments/%5BrunId%5D/page.tsx) resolves the UUID through the published parent and keeps the project slug only for non-default projects, correcting mismatched links. The small project is read in full on each request. Revisit this if the datasets grow.
+
+### Editorial theme
+
+See the [design system](DESIGN_SYSTEM.md) and [theme](../src/app/globals.css). The two Fontsource packages serve Anton and Fraunces locally. After pulling the dependency changes run `npm ci` before starting the app. [Floodlights](../public/floodlights.png) is an original AI-generated decorative illustration with empty alt text. The project, league and statistics come from the selected dataset.
 
 ### Architecture decision
 

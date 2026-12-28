@@ -1,47 +1,35 @@
 # Design system
 
-**Direction:** original, dark football intelligence dashboard, not a clone of FM. Data-rich but readable. Professional portfolio, no generic promotional hero or unnecessary cards.
+## Modern Football Editorial
 
-## Tokens (CSS variables mapped to Tailwind and shadcn/ui)
+The masthead, illustrated floodlights, cream scoreboard and double rule draw on vintage football programmes. Preserve the clarity of a research dashboard. Use the original illustration as decoration only, with all names and data rendered as HTML. The scene does not depict a verified venue.
+
+## Tokens
+
+See [globals.css](../src/app/globals.css) for the Tailwind theme.
+
 | Token | Value | Use |
 |---|---|---|
-| background | #0B1017 | Canvas |
-| card / sidebar | #141C26 | Elevated surface |
-| muted surface | #1A2531 | Hover and secondary surfaces |
-| border | #263342 | Dividers and card edges |
-| foreground | #F1F5F9 | Main copy |
-| muted foreground | #94A3B8 | Secondary labels, axis ticks |
-| primary | #22C55E | Positive data, main action, active navigation |
-| primary foreground | #0B1017 | Button text on green |
-| actual | #22C55E | Actual observations |
-| expected | #38BDF8 | Expected observations |
-| negative | #F87171 | Adverse movement |
-| warning | #FBBF24 | Sacking/provenance caveats |
-| focus | #7DD3FC | 2px visible ring with offset |
-| comparison series | #22C55E, #38BDF8, #C4B5FD, #FBBF24 | Named configurations, with direct labels/distinct marks |
+| background | #09162C | Navy canvas and type on paper |
+| card / sidebar | #10203A | Raised surfaces, drawer |
+| muted / border | #1B3152 / #485977 | Hover surfaces and rules |
+| foreground / muted foreground | #F8F8F4 / #C2CCDE | Text and secondary labels |
+| paper | #FFEDCC | Headings, masthead and scoreboard |
+| primary / series-3 | #FF6953 | Active navigation and baseline |
+| actual / expected | #76AAFF / #82B7FF | Other configurations |
+| positive / negative | #87DFBD / #FF907F | Signed deltas, taking metric direction into account |
+| warning / ring | #FBBF24 / #7DD3FC | Warnings and keyboard focus |
 
-Use semantic tokens, not hard-coded utility colours sprinkled across components. Test contrast (WCAG AA target) in real browser; dark border is decorative and not sole focus/control cue. Use neutral grey for unknown values, text/dash for missing. Warning icons plus explicit words; green isn't always good (GA/xGA lower better).
+## Typography and layout
 
-## Typography and density
-Inter (via locally bundled next/font assets if available; fallback system sans), tabular numerals. Main title 28–32px/1.2, page titles 24px, card titles 16–18px, data 28–32px, body 14–16px, secondary labels >=12px. Avoid uppercase long phrases. Spacing 4/8/12/16/24/32px; 10–12px radius, 1px border, restrained shadow. Labels above numbers. Use line charts only for ordered checkpoints/events, not categorical configurations.
-
-## Layout blueprint
-Desktop >=1280: 240px sidebar, sticky header (~64px), main 24–32px gutters; content max 1500px. 
-```
-[ FM TACTIC LAB ] | [ Brentford Tactical Research       Project select ][ status ]
-[ Overview       ] | [ Baseline avg ] [ Best points ] [ Finished runs ] [ Configs ]
-[ Experiments    ] | [ Performance by run (2/3)      ] [ Baseline summary (1/3) ]
-[ Compare        ] | [ Checkpoint select / metric select; chart and legend        ]
-[ Methodology    ] | [ Configuration results (table)                            ]
-[ About          ] | [ Recent runs / view details                                ]
-[ Owner sign in  ] | [ Independent fan project                                 ]
-```
-Tablet 768–1279: collapsible sidebar or header navigation; 2-column KPIs, chart full width if needed. Mobile 320–767: header/logo + accessible menu, project select full-width, 2 KPI columns where space permits otherwise 1. Tables inside labelled scroll containers with visible horizontal scroll; details use stacked metric groups. No page-wide horizontal overflow. Keep actions within thumb reach; touch targets preferably 44px.
-
-Overview chart: categorical runs with bars, baseline runs distinguishable via labelled series or shape; nulls gap not zero; xPTS cyan, points green, excluded grey with explicit label; axis label includes units. Comparison: labelled bars per config, baseline line only if available, adjacent table gives numbers, n and delta. Provide native accessible data table for charts (no chart-only data), tooltip usable without hover alone. Use consistent units, avoid 3D/dual axes/radar chart for sparse data.
+- Locally bundled Anton for masthead and figures, Fraunces Black for editorial headings, system sans with tabular figures for controls and tables. Use 14–16px body text and at least 12px for secondary text.
+- At 1280px and above use horizontal navigation and a two-column results area. Below this use the keyboard-accessible drawer and stack the tables. Keep Baseline summary above Recent runs at every width. Maximum page width 1800px including 16–32px gutters. Keep the stadium illustration proportional at wide widths.
+- Four project statistics share a cream strip. Below 1024px use two columns and move the decorative artwork below the project controls.
+- Full-width chart with labelled controls and a native table disclosure. Asterisks identify baseline runs, daggers indicate post-dismissal data. Leave gaps for unavailable values. Display direct value labels from 768px, with the tooltip and table available at all sizes. Disable chart animation.
+- Extend the table region 12px on either side to keep cell text aligned with section headings. Use the same row highlight on hover and when a link inside the row has focus. Keep sample coverage alongside configuration names. Preserve labelled horizontal scroll regions and avoid page-wide overflow. Stack checkpoint details on narrow screens.
 
 ## Reusable component inventory
-- AppShell, Sidebar/NavDrawer, ProjectPicker, PageHeader, ProvenanceBadge, StatusBadge
+- AppShell, Masthead/NavDrawer, ProjectPicker, PageHeader, ProvenanceBadge, StatusBadge
 - StatCard (label, value or null, caption, coverage), MetricValue, MetricSelect, CheckpointSelect, FilterBar
 - ChartPanel, RunPerformanceChart, ConfigurationComparisonChart, AccessibleChartTable
 - RunTable, ConfigurationTable, RunDetailMetrics, DismissalNotice, DataCoverage
@@ -52,4 +40,4 @@ Overview chart: categorical runs with bars, baseline runs distinguishable via la
 Semantic landmarks, skip link, h1 per route, meaningful headings, proper form labels/error associations, dialog focus traps and escape, current navigation via aria-current, keyboard select, focus restoration, reduced-motion chart animation off, visible action pending/disabled, aria-live on results/status. All metrics readable with screen reader and without colour. Show meaningful empty state or skeleton, no lorem ipsum or decorative numbers. Test 320/375/768/1024/1440px and 200% zoom.
 
 ## Branding
-Simple custom wordmark FM Tactic Lab + flask/football pitch icon (Lucide, no club crest dependency). No copyrighted screenshot/asset replication. No fabricated trophy or claims. Optional original pitch graphics after MVP.
+Italicised FM Tactic Lab wordmark and illustrated floodlight motif. No copyrighted screenshot/asset replication. No fabricated trophy or claims. Optional original pitch graphics after MVP.

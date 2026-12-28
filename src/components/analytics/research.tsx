@@ -2,6 +2,7 @@ import { LiveFilters } from "./live-filters";
 import { defaults, isDefault, researchUrl } from "@/lib/research-url";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   publishedDataset,
   publishedProjects,
@@ -64,35 +65,43 @@ export async function Research({
   const f = filters.parse(params);
   return (
     <LiveFilters slug={p.slug} filters={f}>
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="mb-2 flex flex-wrap items-center gap-2 text-muted-foreground">
-            <ProvenanceBadge source={p.provenance} />
-            {[p.club, p.game_version, p.league, p.season]
-              .filter(Boolean)
-              .join(" · ")}
-          </div>
-          <h1 className="text-3xl font-semibold tracking-tight">
-            {experiments ? "Experiments" : p.title}
-          </h1>
+      <header className="project-banner">
+        <Image
+          src="/floodlights.png"
+          alt=""
+          width={2172}
+          height={724}
+          sizes="(max-width: 639px) 100vw, 50vw"
+          loading="eager"
+        />
+        <h1>{experiments ? "Experiments" : p.club}</h1>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {projects.length > 1 ? (
+            <label className="min-w-0">
+              <span className="sr-only">Project</span>
+              <select name="project" defaultValue={p.slug}>
+                {projects.map((o) => (
+                  <option key={o.slug} value={o.slug}>
+                    {!experiments &&
+                    o.club === p.club &&
+                    o.title.startsWith(p.club + " — ")
+                      ? o.title.slice(p.club.length + 3)
+                      : o.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : (
+            <p>
+              {p.title}
+              <input type="hidden" name="project" value={p.slug} />
+            </p>
+          )}
+          <span>
+            {[p.game_version, p.league, p.season].filter(Boolean).join(" / ")}
+          </span>
+          <ProvenanceBadge source={p.provenance} />
         </div>
-        {projects.length > 1 ? (
-          <label className="min-w-0 w-full sm:w-auto">
-            Project
-            <select className="w-full" name="project" defaultValue={p.slug}>
-              {projects.map((o) => (
-                <option key={o.slug} value={o.slug}>
-                  {o.title}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : (
-          <p>
-            {p.title}
-            <input type="hidden" name="project" value={p.slug} />
-          </p>
-        )}
       </header>
       {data.runs.length ? (
         children(data, f)
@@ -145,7 +154,7 @@ export function Controls({
         </>
       )}
       <label>
-        Checkpoint
+        <span className={experiments ? undefined : "sr-only"}>Checkpoint</span>
         <select name="checkpoint" defaultValue={f.checkpoint}>
           {keys(checkpoints).map((c) => (
             <option key={c} value={c}>
@@ -155,7 +164,7 @@ export function Controls({
         </select>
       </label>
       <label>
-        Metric
+        <span className={experiments ? undefined : "sr-only"}>Metric</span>
         <select name="metric" defaultValue={f.metric}>
           {keys(metrics).map((m) => (
             <option key={m} value={m}>
@@ -220,7 +229,7 @@ export function Table({
       role="region"
       tabIndex={0}
       aria-label={title}
-      className="overflow-x-auto"
+      className="-mx-3 overflow-x-auto"
     >
       <p className="mb-2 text-xs text-muted-foreground lg:hidden">
         Scroll across for all columns →

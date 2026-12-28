@@ -1,23 +1,27 @@
 @import "tailwindcss" source("../");
 
 @theme {
-  --color-background: #0b1017;
-  --color-card: #141c26;
+  --color-background: #09162c;
+  --color-card: #10203a;
   --color-sidebar: var(--color-card);
-  --color-muted: #1a2531;
-  --color-border: #263342;
-  --color-foreground: #f1f5f9;
-  --color-muted-foreground: #94a3b8;
-  --color-primary: #22c55e;
+  --color-muted: #1b3152;
+  --color-border: #485977;
+  --color-foreground: #f8f8f4;
+  --color-muted-foreground: #c2ccde;
+  --color-primary: #ff6953;
   --color-primary-foreground: var(--color-background);
   /* Series colours distinguish observations from expectations. A higher
      observation can still be worse, as with goals conceded. */
-  --color-actual: var(--color-primary);
-  --color-expected: #38bdf8;
-  --color-negative: #f87171;
+  --color-actual: #76aaff;
+  --color-paper: #ffedcc;
+  --color-positive: #87dfbd;
+  --font-display: "Anton", Impact, sans-serif;
+  --font-editorial: "Fraunces", Georgia, serif;
+  --color-expected: #82b7ff;
+  --color-negative: #ff907f;
   --color-warning: #fbbf24;
   --color-ring: #7dd3fc;
-  --color-series-3: #c4b5fd;
+  --color-series-3: var(--color-primary);
 }
 @layer base {
   * {
@@ -39,18 +43,21 @@
   .research {
     @apply [overflow-wrap:anywhere];
   }
+  form.research > * + :not(.scoreboard, [role="status"]) {
+    margin-top: 1.5rem;
+  }
   .research h2 {
-    @apply text-lg font-semibold tracking-tight;
+    @apply font-editorial text-paper text-2xl sm:text-3xl font-black tracking-tight;
   }
   .research a {
-    @apply font-medium text-primary hover:underline;
+    @apply font-semibold text-foreground underline underline-offset-4 hover:text-paper;
   }
   .research label {
-    @apply max-w-full text-xs font-medium text-muted-foreground;
+    @apply max-w-full text-sm font-medium text-foreground;
   }
   .research select,
   .research input:not([type="checkbox"]) {
-    @apply mt-1 block min-h-11 max-w-full rounded-lg border border-muted-foreground bg-muted px-3 text-sm text-foreground;
+    @apply mt-1 block min-h-11 max-w-full rounded-xs border border-muted-foreground bg-background px-3 text-sm text-foreground;
   }
   .research input[type="checkbox"] {
     @apply size-4 accent-primary;
@@ -60,18 +67,89 @@
   }
   .research th,
   .research td {
-    @apply border-b px-3 py-3 whitespace-nowrap first:pl-0 last:pr-0 last:text-right;
+    @apply border-b px-3 py-3 whitespace-nowrap last:text-right;
   }
   .research thead th {
-    @apply text-xs font-medium text-muted-foreground;
+    @apply text-sm font-medium text-foreground;
   }
   .research tbody tr {
-    @apply hover:bg-muted;
+    @apply hover:bg-muted focus-within:bg-muted;
   }
   .research tbody tr:last-child > * {
     @apply border-0;
   }
   .research .configuration {
-    @apply min-w-40 max-w-72 whitespace-normal;
+    @apply min-w-32 max-w-72 whitespace-normal;
+  }
+}
+@layer components {
+  h1 {
+    @apply font-editorial font-black text-paper;
+  }
+  * {
+    scroll-margin-top: 6rem;
+  }
+  .project-banner {
+    @apply relative isolate -mt-6 flex flex-col justify-center gap-3 py-5;
+    min-height: clamp(11rem, 15vw, 14rem);
+  }
+  .project-banner h1 {
+    font-size: clamp(2.5rem, 6.3vw, 6rem);
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+  .project-banner img {
+    @apply absolute bottom-0 right-0 -z-10 h-auto w-[47%] object-contain object-right-bottom;
+    max-height: 100%;
+  }
+  .project-banner > div {
+    @apply text-base lg:max-w-[53%];
+  }
+  .project-banner [data-slot="badge"] {
+    @apply rounded-none border-l bg-transparent pl-4 text-sm;
+  }
+  .project-banner select {
+    @apply mt-0 max-sm:px-2 sm:text-base;
+    field-sizing: content;
+  }
+  .scoreboard {
+    @apply grid grid-cols-2 gap-y-4 bg-paper py-4 text-background lg:grid-cols-4;
+    color-scheme: light;
+    --color-muted-foreground: var(--color-background);
+    --color-foreground: var(--color-background);
+    --color-actual: var(--color-background);
+    --color-expected: #214d89;
+  }
+  .scoreboard > div {
+    @apply flex flex-col justify-center gap-2 border-background px-3 even:border-l sm:flex-row sm:items-center sm:gap-4 lg:not-first:border-l;
+  }
+  .scoreboard .figure {
+    @apply shrink-0 whitespace-nowrap font-display leading-none;
+    font-size: clamp(2rem, 3.6vw, 3.5rem);
+  }
+  .research .results {
+    @apply min-w-0;
+  }
+  .results [data-slot="badge"] {
+    @apply rounded-none bg-transparent p-0;
+  }
+  @media (width < 64rem) {
+    .project-banner {
+      padding-bottom: 11.5rem;
+    }
+    .project-banner img {
+      width: min(100%, 32rem);
+    }
+  }
+  @media (width < 40rem) {
+    .project-banner {
+      padding-bottom: calc(min(34%, 11rem) + 0.75rem);
+    }
+    .project-banner > div {
+      @apply text-sm;
+    }
+    .project-banner label {
+      flex-basis: 100%;
+    }
   }
 }

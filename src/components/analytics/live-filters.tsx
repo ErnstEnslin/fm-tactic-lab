@@ -84,7 +84,7 @@ export function LiveFilters({
   return (
     <form
       ref={form}
-      className="research space-y-6"
+      className="research"
       aria-busy={pending}
       onSubmit={(event) => {
         event.preventDefault();

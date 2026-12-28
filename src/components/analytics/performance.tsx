@@ -2,6 +2,7 @@
 import {
   Bar,
   BarChart,
+  LabelList,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -39,7 +40,7 @@ export function Performance({
       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
         <BarChart
           data={rows}
-          margin={{ top: 12, right: 8, left: 0, bottom: 4 }}
+          margin={{ top: 24, right: 8, left: 0, bottom: 12 }}
         >
           <CartesianGrid vertical={false} stroke="var(--color-border)" />
           <XAxis
@@ -50,6 +51,12 @@ export function Performance({
             minTickGap={3}
           />
           <YAxis
+            // Negative labels sit below their bars, just above the run numbers.
+            padding={{
+              bottom: rows.some((row) => row.value !== null && row.value < 0)
+                ? 22
+                : 0,
+            }}
             width={42}
             fontSize={12}
             stroke="var(--color-muted-foreground)"
@@ -93,10 +100,21 @@ export function Performance({
           <Bar
             dataKey="value"
             name={unit}
-            maxBarSize={54}
-            radius={4}
+            maxBarSize={78}
+            radius={0}
             isAnimationActive={false}
-          />
+          >
+            <LabelList
+              dataKey={(entry: BarRow) =>
+                entry.value === null ? null : entry.result
+              }
+              position="top"
+              className="hidden md:block"
+              fill="var(--color-foreground)"
+              fontSize={15}
+              fontWeight={700}
+            />
+          </Bar>
         </BarChart>
       </ResponsiveContainer>
     </div>
