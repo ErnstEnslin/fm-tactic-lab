@@ -11,9 +11,12 @@ import {
   metricValue,
   format,
   lowerBetter,
+  direction,
+  coverage,
   signed,
 } from "@/lib/domain/metrics";
 
+import { selection } from "@/lib/domain/selection";
 const projects = [original, farke, hzu];
 const runs = projects.flatMap((p) =>
   p.runs.map((r) => ({
@@ -156,3 +159,43 @@ test.each([
     expect(format(-mean!)).toBe("-" + expected);
   },
 );
+test("comparison slots are distinct and restricted to the selected project", () => {
+  const list = original.configurations;
+  expect(selection(list, {})?.values).toMatchObject({
+    a: "original-baseline",
+    b: "standard-width",
+  });
+  for (const a of ["standard-width", "hzu-baseline", ["original-baseline"]])
+    expect(selection(list, { a })).toBeNull();
+  expect(selection(list, { c: "", d: "" })).toEqual(selection(list, {}));
+  expect(selection(farke.configurations, {})).toBeNull();
+});
+test("a synthetic baseline cannot supply a historical reference", () => {
+  const mixed = configs.map((c) =>
+    c.is_baseline ? { ...c, project_id: "synthetic" } : c,
+  );
+  const result = overview(
+    original.project.slug,
+    [...runs, { ...run(4), project_id: "synthetic" }],
+    mixed,
+    "final",
+    "points",
+  );
+  expect(result.baseline).toBeUndefined();
+  expect(
+    result.groups.find((g) => g.config.id === "standard-width"),
+  ).toMatchObject({ mean: 49, n: 1, delta: null });
+});
+test("direction interprets the raw sign and coverage describes observed samples", () => {
+  expect(direction(-2, "xga")).toBe("Better");
+  expect(direction(2, "goals_against")).toBe("Worse");
+  expect(direction(-2, "points")).toBe("Worse");
+  expect(direction(null, "points")).toBe("Unavailable");
+  expect(direction(0, "points")).toBe("No change");
+  expect(coverage(summary.finalBaseline, "points")).toBe(
+    "n=4 of 4 · range 56 to 67",
+  );
+  expect(coverage(summarise([run(4)], "final", "points"), "points")).toBe(
+    "n=1 of 1 · single run",
+  );
+});

@@ -21,24 +21,10 @@ import {
   statuses,
   lowerBetter,
   type Filters,
-  type Metric,
-  type summarise,
+  coverage,
 } from "@/lib/domain/metrics";
 import type { Dataset } from "@/lib/data/projects";
 
-function coverage(s: ReturnType<typeof summarise>, key: Metric) {
-  return (
-    "n=" +
-    s.n +
-    " of " +
-    s.total +
-    (s.n === 1
-      ? " · single run"
-      : s.n > 1
-        ? " · range " + display(s.min, key) + " to " + display(s.max, key)
-        : "")
-  );
-}
 export default function Overview({ searchParams }: { searchParams: Query }) {
   return (
     <Research query={searchParams}>

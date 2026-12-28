@@ -26,15 +26,22 @@ export type Query = Promise<Record<string, string | string[] | undefined>>;
 export async function Research({
   query,
   experiments = false,
+  compare = false,
   children,
 }: {
   query: Query;
   experiments?: boolean;
+  compare?: boolean;
   children: (data: Dataset, f: Filters) => React.ReactNode;
 }) {
   const params = await query;
   if (Object.entries(params).some(isDefault))
-    redirect(researchUrl(experiments ? "/experiments" : "/", params));
+    redirect(
+      researchUrl(
+        compare ? "/compare" : experiments ? "/experiments" : "/",
+        params,
+      ),
+    );
   const projects = await publishedProjects();
   const slug = params.project ?? defaults.project;
   const selected = projects.find((p) => p.slug === slug);
@@ -74,7 +81,7 @@ export async function Research({
           sizes="(max-width: 639px) 100vw, 50vw"
           loading="eager"
         />
-        <h1>{experiments ? "Experiments" : p.club}</h1>
+        <h1>{compare ? "Compare" : experiments ? "Experiments" : p.club}</h1>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {projects.length > 1 ? (
             <label className="min-w-0">
@@ -82,7 +89,8 @@ export async function Research({
               <select name="project" defaultValue={p.slug}>
                 {projects.map((o) => (
                   <option key={o.slug} value={o.slug}>
-                    {!experiments &&
+                    {!compare &&
+                    !experiments &&
                     o.club === p.club &&
                     o.title.startsWith(p.club + " — ")
                       ? o.title.slice(p.club.length + 3)
@@ -120,10 +128,12 @@ export async function Research({
 export function Controls({
   slug,
   f,
+  compare = false,
   experiments = false,
 }: {
   slug: string;
   f: Filters;
+  compare?: boolean;
   experiments?: boolean;
 }) {
   return (
@@ -192,15 +202,17 @@ export function Controls({
           </label>
         </>
       ) : (
-        <label className="flex min-h-11 items-center gap-2">
-          <input
-            type="checkbox"
-            name="excluded"
-            value="yes"
-            defaultChecked={!!f.excluded}
-          />
-          Show post-dismissal totals
-        </label>
+        !compare && (
+          <label className="flex min-h-11 items-center gap-2">
+            <input
+              type="checkbox"
+              name="excluded"
+              value="yes"
+              defaultChecked={!!f.excluded}
+            />
+            Show post-dismissal totals
+          </label>
+        )
       )}
 
       {experiments && (

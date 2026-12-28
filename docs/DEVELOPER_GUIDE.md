@@ -1,10 +1,25 @@
 # FM Tactic Lab developer guide
 
-FM Tactic Lab helps visitors explore football simulation results. The overview and experiment pages use three published historical Supabase projects. The owner editor, dedicated comparison and methodology pages remain planned.
+FM Tactic Lab helps visitors explore football simulation results. Overview, Experiments and Compare use three published historical Supabase projects. Methodology and About are static pages. The owner editor remains planned.
 
 To check migration history with Supabase CLI 3.8.0, run `npx supabase migration list --remote` and compare the local and remote versions. Use `npx supabase db push --remote --dry-run` to preview pending files. Matching versions alone cannot verify access policies or detect manual schema edits.
 
 Read the [requirements](REQUIREMENTS.md) and [test matrix](TESTING.md).
+
+## Comparing configurations
+
+The owner chose 10 January as the halfway checkpoint after 19 league matches. This is the study design. Dismissal affects eligibility separately. The historical tracker does not store a match count per observation, so keep missing counts null and compare totals only.
+
+Open [Compare](http://localhost:3000/compare). Standard 4-2-3-1 defaults to its baseline and Standard width. In other projects the first available alternative is used when Standard width is absent. Farke has only one configuration, so the page links to the runs instead.
+
+The owner confirmed the original formation. The fixture uses Brentford — Standard 4-2-3-1. [Public reads](../src/lib/data/projects.ts) translate only the old hosted title for `brentford-fm27`. Remove that fallback once the hosted title is updated. Existing bookmarks and source notes are unchanged.
+
+- [Research](../src/components/analytics/research.tsx) loads the published project on the server. The [selection validator](../src/lib/domain/selection.ts) checks the four URL slots a–d against that project's slugs. A and B are required with defaults. C and D are optional. Duplicate, unknown and repeated choices offer a reset.
+- [LiveFilters](../src/components/analytics/live-filters.tsx) reads the whole form, omits project defaults and clears slots on project change. History restores the validated selections. The [Compare page](../src/app/compare/page.tsx) computes the full project summary before selecting chart and table rows. Only chart values and labels cross into the interactive chart. A dashed line marks the reference when available.
+- Coverage counts eligible values out of all assigned runs. No eligible baseline means no delta. Lower GA and xGA are favourable, but the raw sign stays unchanged. The descriptive Overview toggle cannot include post-dismissal results here.
+- [Methodology](../src/app/methodology/page.tsx) records historical rules. [About](../src/app/about/page.tsx) links to the private repository and the three historical series. Its formation links and baseline example are static editorial content. Check them if project slugs or historical records change. Update the access note if the repository becomes public.
+
+**Filter regression.** Choose January and xGA, switch to Farke, then Hzu. Farke has no comparison controls, so hidden form inputs retain the checkpoint and metric. Hzu should open with its own configurations and the same January xGA filters.
 
 ## Run locally
 
@@ -24,7 +39,7 @@ If VS Code cannot find npm after installing a version manager, reopen VS Code an
 ## Trace a request to the overview
 
 1. [RootLayout](../src/app/layout.tsx) provides the horizontal masthead, mobile drawer, main landmark and footer. Next.js supplies the active page through `children`. The skip link targets `#main`, which accepts focus without joining the normal Tab sequence.
-2. [Research](../src/components/analytics/research.tsx) resolves the project from published slugs. The default is `brentford-fm27`. [LiveFilters](../src/components/analytics/live-filters.tsx) reads the whole form when a dropdown or checkbox changes and pushes the URL without scrolling. A pending message appears while the server recalculates. Back and Forward restore the controls without remounting them. Without JavaScript a native GET button remains available. Try [January xPTS](http://localhost:3000/?checkpoint=january&metric=xpoints). The baseline has two values across four runs.
+2. [Research](../src/components/analytics/research.tsx) resolves the project from published slugs. The default is `brentford-fm27`. [LiveFilters](../src/components/analytics/live-filters.tsx) reads the whole form when a dropdown or checkbox changes and pushes the URL without scrolling. A pending message appears while the server recalculates. Back and Forward restore the controls without remounting them. JavaScript is required to reveal the streamed results on Overview, Experiments and Compare. The native GET button is inside that streamed content, so it cannot serve as a reliable fallback when scripting is disabled. Try [January xPTS](http://localhost:3000/?checkpoint=january&metric=xpoints). The baseline has two values across four runs.
 3. The [repository](../src/lib/data/projects.ts) uses fresh anonymous reads even during an owner session. The hosted publication covers all 92 records, including nested notes and source references. Future additions to a published project are public too. Never put private material there.
 4. [Domain functions](../src/lib/domain/metrics.ts) filter by project and eligibility before calculating means and deltas. The [overview](../src/app/page.tsx) keeps final KPIs fixed and sends only per-run chart fields to [Recharts](../src/components/analytics/performance.tsx). Tooltips lead with the recorded configuration name. Run number and status distinguish repeated trials, followed by checkpoint, result and relevant caveats. The native disclosure opens the equivalent table. The optional dismissal control affects just this pair.
 5. [Experiments](../src/app/experiments/page.tsx) combines search, status and sorting on the server. Nulls sort last both ways. Search waits 300 ms after typing and replaces the current history entry. Enter submits immediately. Changing a dropdown includes the latest search text. Switching project keeps the filters, while Clear resets them within that project. The [detail page](../src/app/experiments/%5BrunId%5D/page.tsx) resolves the UUID through the published parent and keeps the project slug only for non-default projects, correcting mismatched links. The small project is read in full on each request. Revisit this if the datasets grow.

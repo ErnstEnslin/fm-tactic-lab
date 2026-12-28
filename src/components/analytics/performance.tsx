@@ -26,16 +26,23 @@ export function Performance({
   rows,
   unit,
   stage,
+  reference,
 }: {
   rows: BarRow[];
   unit: string;
   stage: string;
+  reference?: number | null;
 }) {
   return (
     <div
       className="my-4 h-64 min-w-0"
       role="group"
-      aria-label={unit + " by run. Use arrow keys or open the data table."}
+      aria-label={
+        unit +
+        (reference === undefined
+          ? " by run. Use arrow keys or open the data table."
+          : " by configuration. Use arrow keys or read the table below.")
+      }
     >
       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
         <BarChart
@@ -64,6 +71,15 @@ export function Performance({
             axisLine={false}
           />
           <ReferenceLine y={0} stroke="var(--color-muted-foreground)" />
+          {reference != null && (
+            <ReferenceLine
+              y={reference}
+              ifOverflow="extendDomain"
+              stroke="var(--color-paper)"
+              strokeDasharray="6 4"
+              zIndex={500}
+            />
+          )}
           <Tooltip
             isAnimationActive={false}
             cursor={{ fill: "var(--color-muted)" }}

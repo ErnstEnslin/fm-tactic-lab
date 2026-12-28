@@ -55,7 +55,7 @@ export function LiveFilters({
         )
       )
         continue;
-      const value = values[field.name] ?? "";
+      const value = field.dataset.selection ?? values[field.name] ?? "";
       // Preserve a trailing space while typing a multi-word configuration name.
       if (
         field.name === "q" &&
@@ -75,6 +75,13 @@ export function LiveFilters({
       if (typeof value === "string" && value.trim())
         params[name] = value.trim();
     });
+    // Configuration slugs and defaults belong to the current project.
+    for (const field of form.current!.querySelectorAll<HTMLSelectElement>(
+      "select[data-selection]",
+    )) {
+      if (params.project !== slug || field.value === field.dataset.initial)
+        delete params[field.name];
+    }
     const url = researchUrl(path, params);
     startTransition(() => {
       if (search) router.replace(url, { scroll: false });

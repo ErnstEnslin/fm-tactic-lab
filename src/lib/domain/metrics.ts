@@ -114,6 +114,26 @@ export function summarise(runs: Trial[], stage: Stage, key: Metric) {
     max: n ? Math.max(...values) : null,
   };
 }
+export function coverage(s: ReturnType<typeof summarise>, key: Metric) {
+  return (
+    "n=" +
+    s.n +
+    " of " +
+    s.total +
+    (s.n === 1
+      ? " · single run"
+      : s.n > 1
+        ? " · range " + display(s.min, key) + " to " + display(s.max, key)
+        : "")
+  );
+}
+
+export function direction(delta: number | null, key: Metric) {
+  if (delta === null) return "Unavailable";
+  if (delta === 0) return "No change";
+  return delta < 0 === lowerBetter(key) ? "Better" : "Worse";
+}
+
 export function overview<T extends Trial>(
   projectId: string,
   runs: T[],
