@@ -42,6 +42,8 @@ src/
   proxy.ts              # if installed Next version supports proxy.ts; otherwise middleware.ts
 supabase/migrations/
 data/brentford-historical.json
+data/brentford-farke.json
+data/brentford-hzu.json
 scripts/seed.ts           # optional offline/owner import helper; no secrets committed
 tests/unit/
 tests/e2e/

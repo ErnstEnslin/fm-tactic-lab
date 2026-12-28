@@ -11,10 +11,17 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run tests/unit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:non-admin": "node --env-file=.env.local scripts/check-non-admin.mts",
+    "test:refresh": "node scripts/check-refresh.mts",
+    "test:db": "vitest run tests/integration",
+    "db:types": "node scripts/generate-types.mts",
+    "seed:dry-run": "node scripts/seed.mts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.3.7",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.121.0",
     "clsx": "2.1.1",
     "lucide-react": "1.96.0",
     "next": "16.5.3",
@@ -22,9 +29,11 @@
     "react-dom": "19.3.1",
     "react-is": "19.3.1",
     "recharts": "3.11.3",
-    "tailwind-merge": "3.7.3"
+    "tailwind-merge": "3.7.3",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "24.19.5",

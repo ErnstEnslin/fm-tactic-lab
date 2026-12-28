@@ -52,8 +52,8 @@ Use project slug in URL query (e.g. `?project=brentford-fm27`), default historic
 
 ## Acceptance criteria
 - First page opens without login, historical data visible; compare and run detail links work using database data rather than hardcoded chart values.
-- Historical fixture exactly covers ten rows, with 6 completed, 2 sacked, 1 partial, 1 planned; 8 final checkpoints and 8 January checkpoints (runs 2–9). Default final eligible 6; baseline mean 60.25 (n=4); best 67; 8 finished (2 sacked); 6 assigned configurations.
-- Comparison switch changes chart/table and sample sizes; no missing values shown as zero; run 5/8 notes remain visible; run 9 January appears, run 10 never biases statistics.
+- Three independent historical series follow [the import mapping](DATA_IMPORT.md). Runs 1–26 include 22 completed, 3 sacked and 1 planned, with 24 January and 24 final observations. The original default has 12 eligible finals, baseline mean 60.25 (n=4) and best 67. Farke has 2 eligible finals and Hzu has 8. Exclude the automation trial.
+- Comparison switch changes chart/table and sample sizes; no missing values shown as zero; run 5/8 notes remain visible; Run 22 contributes only at January, planned Run 26 never biases statistics.
 - Owner can create/edit a run and both checkpoints, persist, refresh and see public changes for a published project. Visitor and non-admin cannot mutate even by direct API.
 - Keyboard/mobile behaviour, test suite, clean production build and no leaked secrets as specified in TESTING.
 - Footer disclaimer: independent fan-made analytics, not affiliated with Sports Interactive or SEGA. Do not use proprietary game screenshots/logos or club marks unless permitted.

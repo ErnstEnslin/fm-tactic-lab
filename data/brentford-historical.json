@@ -1,13 +1,13 @@
 {
   "project": {
     "slug": "brentford-fm27",
-    "title": "Brentford Tactical Analysis",
+    "title": "Brentford — Original tactic",
     "club": "Brentford",
     "game_version": "FM27",
     "league": "Premier League",
     "season": null,
     "provenance": "historical",
-    "methodology": "Historical season simulations; 10 January and final checkpoints where recorded. Exact match counts and season year are not recorded in the workbook.",
+    "methodology": "Independent FM27 simulations. Baseline runs 1, 2, 3 and 6. January and final observations where recorded. Season and match counts unknown.",
     "published": false
   },
   "configurations": [
@@ -52,6 +52,34 @@
       "is_baseline": false,
       "changed_instructions": "Standard width + Shorter passing",
       "notes": null
+    },
+    {
+      "slug": "controlled-possession",
+      "name": "Controlled possession — Standard tempo + Balanced transition",
+      "is_baseline": false,
+      "changed_instructions": "Higher Tempo → Standard; Counter-Attack → Balanced",
+      "notes": null
+    },
+    {
+      "slug": "balanced-tackling",
+      "name": "Balanced tackling — original tactic otherwise",
+      "is_baseline": false,
+      "changed_instructions": "Tackling: Get Stuck In → Balanced",
+      "notes": null
+    },
+    {
+      "slug": "standard-pressing",
+      "name": "Standard pressing frequency — original tactic otherwise",
+      "is_baseline": false,
+      "changed_instructions": "Trigger Press: More Often → Standard",
+      "notes": null
+    },
+    {
+      "slug": "balanced-defensive-transition",
+      "name": "Balanced defensive transition — original tactic otherwise",
+      "is_baseline": false,
+      "changed_instructions": "Defensive transition: Counter-Press → Balanced",
+      "notes": null
     }
   ],
   "runs": [
@@ -65,7 +93,7 @@
       "notes": "Original tactic; only final points recorded",
       "experiment_comparison": "Baseline",
       "interpretation": "Final points only",
-      "source_reference": "FM27_Brentford_Tactic_Tracker.xlsx / Run Tracker row 6; Experiment Notes row 5",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 6; Experiment Notes row 5",
       "checkpoints": [
         {
           "checkpoint_type": "final",
@@ -93,7 +121,7 @@
       "notes": null,
       "experiment_comparison": "Baseline",
       "interpretation": "Original repeat; 8th",
-      "source_reference": "FM27_Brentford_Tactic_Tracker.xlsx / Run Tracker row 7; Experiment Notes row 6",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 7; Experiment Notes row 6",
       "checkpoints": [
         {
           "checkpoint_type": "january",
@@ -135,7 +163,7 @@
       "notes": "Best recorded points total",
       "experiment_comparison": "Baseline",
       "interpretation": "Highest points; strong defensive xGA",
-      "source_reference": "FM27_Brentford_Tactic_Tracker.xlsx / Run Tracker row 8; Experiment Notes row 7",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 8; Experiment Notes row 7",
       "checkpoints": [
         {
           "checkpoint_type": "january",
@@ -177,7 +205,7 @@
       "notes": "Only attacking width changed",
       "experiment_comparison": "Original",
       "interpretation": "Lower attacking xG",
-      "source_reference": "FM27_Brentford_Tactic_Tracker.xlsx / Run Tracker row 9; Experiment Notes row 8",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 9; Experiment Notes row 8",
       "checkpoints": [
         {
           "checkpoint_type": "january",
@@ -219,7 +247,7 @@
       "notes": "Dismissed 21 March; final figures include post-dismissal matches",
       "experiment_comparison": "Original",
       "interpretation": "Sacked 21 March; final relegation",
-      "source_reference": "FM27_Brentford_Tactic_Tracker.xlsx / Run Tracker row 10; Experiment Notes row 9",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 10; Experiment Notes row 9",
       "checkpoints": [
         {
           "checkpoint_type": "january",
@@ -261,7 +289,7 @@
       "notes": "Original settings restored",
       "experiment_comparison": "Baseline",
       "interpretation": "Baseline reproduced",
-      "source_reference": "FM27_Brentford_Tactic_Tracker.xlsx / Run Tracker row 11; Experiment Notes row 10",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 11; Experiment Notes row 10",
       "checkpoints": [
         {
           "checkpoint_type": "january",
@@ -303,7 +331,7 @@
       "notes": "Pass Into Space changed to Balanced",
       "experiment_comparison": "Original",
       "interpretation": "Lower attacking xG",
-      "source_reference": "FM27_Brentford_Tactic_Tracker.xlsx / Run Tracker row 12; Experiment Notes row 11",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 12; Experiment Notes row 11",
       "checkpoints": [
         {
           "checkpoint_type": "january",
@@ -345,7 +373,7 @@
       "notes": "Dismissed 14 March; final figures include post-dismissal matches",
       "experiment_comparison": "Original",
       "interpretation": "Sacked 14 March; finished 18th",
-      "source_reference": "FM27_Brentford_Tactic_Tracker.xlsx / Run Tracker row 13; Experiment Notes row 12",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 13; Experiment Notes row 12",
       "checkpoints": [
         {
           "checkpoint_type": "january",
@@ -380,14 +408,14 @@
     {
       "run_number": 9,
       "configuration_slug": "standard-width-shorter-passing",
-      "status": "partial",
-      "source_status": "Planned",
+      "status": "completed",
+      "source_status": "Completed",
       "relegated": null,
       "dismissal_note": null,
       "notes": "Coordinated attacking package; other settings original",
       "experiment_comparison": "Original / Runs 4–5",
-      "interpretation": "Planned coordinated test",
-      "source_reference": "FM27_Brentford_Tactic_Tracker.xlsx / Run Tracker row 14; Experiment Notes row 13",
+      "interpretation": "Completed; 55 points, xGD −1.95",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 14; Experiment Notes row 13",
       "checkpoints": [
         {
           "checkpoint_type": "january",
@@ -402,21 +430,232 @@
           "league_position": null,
           "matches_played": null,
           "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 55,
+          "goals_for": 56,
+          "goals_against": 53,
+          "xg": 51.39,
+          "xga": 53.34,
+          "xpoints": 50.25,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
         }
       ]
     },
     {
       "run_number": 10,
-      "configuration_slug": null,
-      "status": "planned",
-      "source_status": "Planned",
+      "configuration_slug": "standard-width-shorter-passing",
+      "status": "completed",
+      "source_status": "Completed",
       "relegated": null,
       "dismissal_note": null,
-      "notes": "Reserved for next experiment",
+      "notes": "Repeat of Run 9 combined attacking package; completed.",
       "experiment_comparison": "Original",
-      "interpretation": "Reserved",
-      "source_reference": "FM27_Brentford_Tactic_Tracker.xlsx / Run Tracker row 15; Experiment Notes row 14",
-      "checkpoints": []
+      "interpretation": "Completed repeat; 41 points, xGD −8.75",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 15; Experiment Notes row 14",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 22,
+          "goals_for": 16,
+          "goals_against": 22,
+          "xg": 20.55,
+          "xga": 27.05,
+          "xpoints": 23.17,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 41,
+          "goals_for": 32,
+          "goals_against": 46,
+          "xg": 40.42,
+          "xga": 49.17,
+          "xpoints": 46.36,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 11,
+      "configuration_slug": "controlled-possession",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Completed; Standard tempo + Balanced attacking transition, other original settings. 45 pts; xGD −4.09.",
+      "experiment_comparison": "Original baseline",
+      "interpretation": "Completed: 45 pts, GF 42, GA 49, xGD −4.09; below original baseline average (60.25 pts).",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 16; Experiment Notes row 15",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 24,
+          "goals_for": 24,
+          "goals_against": 27,
+          "xg": 21.56,
+          "xga": 29.12,
+          "xpoints": 23.81,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 45,
+          "goals_for": 42,
+          "goals_against": 49,
+          "xg": 45.69,
+          "xga": 49.78,
+          "xpoints": 51.42,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 12,
+      "configuration_slug": "balanced-tackling",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Completed; Balanced tackling only. 42 pts, 46 GF, 60 GA, xGD −11.56; worse than original baseline average.",
+      "experiment_comparison": "Original baseline",
+      "interpretation": "Completed: 42 pts, xGA 59.57, xGD −11.56. No improvement over baseline; single-run result.",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 17; Experiment Notes row 16",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 23,
+          "goals_for": 25,
+          "goals_against": 34,
+          "xg": 24.22,
+          "xga": 26.65,
+          "xpoints": 25.44,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 42,
+          "goals_for": 46,
+          "goals_against": 60,
+          "xg": 48.01,
+          "xga": 59.57,
+          "xpoints": 46.43,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 13,
+      "configuration_slug": "standard-pressing",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Completed: Standard pressing frequency only; 47 pts, 38 GF, 49 GA, xGD −6.00. Lower attacking output than baseline.",
+      "experiment_comparison": "Original baseline",
+      "interpretation": "Completed: 47 pts, xG 45.23, xGA 51.23, xGD −6.00; below baseline. Single run.",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 18; Experiment Notes row 17",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 28,
+          "goals_for": 24,
+          "goals_against": 22,
+          "xg": 23.9,
+          "xga": 25.8,
+          "xpoints": 25.32,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 47,
+          "goals_for": 38,
+          "goals_against": 49,
+          "xg": 45.23,
+          "xga": 51.23,
+          "xpoints": 46.81,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 14,
+      "configuration_slug": "balanced-defensive-transition",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Completed; Counter-Press → Balanced only. 50 pts, 40 GA (lowest observed), xGA 47.31, xGD +0.44; lower xG than baseline.",
+      "experiment_comparison": "Original baseline",
+      "interpretation": "Completed: 50 pts, GF 41, GA 40, xGA 47.31, xGD +0.44. Lowest observed GA; xGA near baseline, attacking xG lower.",
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Run Tracker row 19; Experiment Notes row 18",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 23,
+          "goals_for": 18,
+          "goals_against": 25,
+          "xg": 27.31,
+          "xga": 25.95,
+          "xpoints": 28.62,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 50,
+          "goals_for": 41,
+          "goals_against": 40,
+          "xg": 47.75,
+          "xga": 47.31,
+          "xpoints": 53.08,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
     }
   ]
 }

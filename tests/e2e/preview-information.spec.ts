@@ -37,7 +37,7 @@ test("information panels maintain independent state", async ({ page }) => {
     "This layout preview shows a single simulation run.",
   );
   const provenanceMessage = page.getByText(
-    "Historical data was extracted from the original workbook.",
+    "Historical results come from the Brentford Google Sheets tracker.",
   );
 
   await expect(previewButton).toHaveAttribute("aria-expanded", "false");
@@ -78,7 +78,7 @@ test("information panels support keyboard interaction", async ({ page }) => {
     "This layout preview shows a single simulation run.",
   );
   const provenanceMessage = page.getByText(
-    "Historical data was extracted from the original workbook.",
+    "Historical results come from the Brentford Google Sheets tracker.",
   );
 
   await previewButton.focus();

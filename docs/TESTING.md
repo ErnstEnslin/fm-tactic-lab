@@ -2,14 +2,18 @@
 
 Check for misleading data, broken filters, inaccessible controls, weak permissions. Use Vitest for pure domain and validation functions; Playwright for critical browser journeys; real local/staging Supabase for security integration. Do not use mocked tests as proof of RLS.
 
-## Commands to configure
+## Local checks
 ```sh
 npm run lint             # eslint .
 npm run typecheck        # tsc --noEmit (generate Next types as necessary)
 npm run test             # vitest run
+npm run test:db          # isolated PostgreSQL policies
+npm run seed:dry-run     # offline fixture validation
 npm run test:e2e         # playwright test
 npm run build            # next build
 ```
+For interactive checks use `npm run test:non-admin` and `npm run test:refresh` with separate sign-ins. See the [developer guide](DEVELOPER_GUIDE.md) for local server, live Auth and Edge settings.
+
 Record versions/commands and actual results. Install Playwright browser on development machine using documented CLI. Don't require live production credentials in GitHub Actions; local unit tests on push/PR, e2e can run on separate approved staging with seeded data. Never run tests that mutate real production data.
 
 ## Unit tests (mandatory)
@@ -17,13 +21,16 @@ Record versions/commands and actual results. Install Playwright browser on devel
 |---|---|
 | 56,57,67,61 baseline final points | mean 60.25, n=4, min 56 max 67 |
 | baseline Jan points (run 1 missing) | mean 32.333..., n=3/4 |
-| eligible final all configs | n=6; excludes 5,8,9,10 |
-| best eligible final points | 67 |
-| configuration counts | 6 assigned; 10 total runs |
+| original eligible finals | n=12 across runs 1–14 excluding 5 and 8 |
+| original best eligible final points | 67 |
+| configuration counts | 10 original, 1 Farke, 4 Hzu across 26 runs |
 | sacked final | excluded by default; 32,33 raw detail preserved |
 | sacked January | included if recorded |
-| run 9 | January included, final absent |
-| run 10 | no checkpoint; never contributes |
+| runs 9 and 10 | both completed, final points 55 and 41 |
+| Farke | 41.5 baseline points (n=2) |
+| Hzu | 149/3 baseline points, 69 best, 8 eligible finals |
+| run 22 | 10 January points at dismissal, no final |
+| run 26 | planned, no checkpoints. Run 27 excluded |
 | standard width vs baseline final points | 49 - 60.25 = -11.25, n=1 |
 | baseline final xG | (52.83+53.86+53.71)/3 = 53.466..., n=3/4 |
 | run 9 Jan xGD | 25.94-26.026=-0.086, display -0.09 |

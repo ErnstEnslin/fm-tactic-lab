@@ -14,6 +14,8 @@ next-env.d.ts
 *.key
 *.log
 .vercel/
+supabase/.temp/
+supabase/.branches/
 .codex/
 .claude/
 .DS_Store

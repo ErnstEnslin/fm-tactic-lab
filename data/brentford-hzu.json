@@ -1,0 +1,422 @@
+{
+  "project": {
+    "slug": "brentford-fm27-hzu",
+    "title": "Brentford — Hzu 4-2-4 High Press",
+    "club": "Brentford",
+    "game_version": "FM27",
+    "league": "Premier League",
+    "season": null,
+    "provenance": "historical",
+    "methodology": "Independent FM27 simulations. Baseline runs 17–19. January and final observations where recorded. Season and match counts unknown.",
+    "published": false
+  },
+  "configurations": [
+    {
+      "slug": "hzu-baseline",
+      "name": "Hzu 4-2-4 baseline",
+      "is_baseline": true,
+      "changed_instructions": "None",
+      "notes": null
+    },
+    {
+      "slug": "lower-defensive-line",
+      "name": "Hzu 4-2-4 — Lower defensive line",
+      "is_baseline": false,
+      "changed_instructions": "Defensive line: Much Lower → Lower",
+      "notes": null
+    },
+    {
+      "slug": "standard-engagement",
+      "name": "Hzu 4-2-4 — Standard line of engagement",
+      "is_baseline": false,
+      "changed_instructions": "Line of engagement: High Press → Standard",
+      "notes": null
+    },
+    {
+      "slug": "trigger-press-more-often",
+      "name": "Hzu 4-2-4 — Trigger Press More Often",
+      "is_baseline": false,
+      "changed_instructions": "Trigger Press: Much More Often → More Often",
+      "notes": null
+    }
+  ],
+  "runs": [
+    {
+      "run_number": 17,
+      "configuration_slug": "hzu-baseline",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Hzu 4-2-4 baseline #1: 54 pts, 9th, xG 61.34, xGA 53.57, xGD +7.77.",
+      "experiment_comparison": null,
+      "interpretation": null,
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Hzu 4-2-4 High Press row 6",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 34,
+          "goals_for": 31,
+          "goals_against": 25,
+          "xg": 33.64,
+          "xga": 24.7,
+          "xpoints": 32.1,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 54,
+          "goals_for": 52,
+          "goals_against": 54,
+          "xg": 61.34,
+          "xga": 53.57,
+          "xpoints": 55.39,
+          "league_position": 9,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 18,
+      "configuration_slug": "hzu-baseline",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Hzu 4-2-4 baseline #2: 49 pts, 13th, xG 58.46, xGA 55.15, xGD +3.31.",
+      "experiment_comparison": null,
+      "interpretation": null,
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Hzu 4-2-4 High Press row 7",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 21,
+          "goals_for": 21,
+          "goals_against": 21,
+          "xg": 27.39,
+          "xga": 27.63,
+          "xpoints": 28.08,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 49,
+          "goals_for": 53,
+          "goals_against": 44,
+          "xg": 58.46,
+          "xga": 55.15,
+          "xpoints": 54.6,
+          "league_position": 13,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 19,
+      "configuration_slug": "hzu-baseline",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Hzu 4-2-4 baseline #3: 46 pts, 16th, xG 63.72, xGA 64.88, xGD −1.16. Three-run mean 49.67 pts, xG 61.17, xGA 57.87.",
+      "experiment_comparison": null,
+      "interpretation": null,
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Hzu 4-2-4 High Press row 8",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 26,
+          "goals_for": 34,
+          "goals_against": 36,
+          "xg": 35.47,
+          "xga": 36.7,
+          "xpoints": 27.51,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 46,
+          "goals_for": 55,
+          "goals_against": 64,
+          "xg": 63.72,
+          "xga": 64.88,
+          "xpoints": 52.74,
+          "league_position": 16,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 20,
+      "configuration_slug": "lower-defensive-line",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Completed: Much Lower → Lower defensive line only. 44 pts, 14th, xG 60.75, xGA 62.32, xGD −1.57; worse xGA than baseline average.",
+      "experiment_comparison": null,
+      "interpretation": null,
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Hzu 4-2-4 High Press row 9",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 20,
+          "goals_for": 23,
+          "goals_against": 29,
+          "xg": 31.19,
+          "xga": 31.36,
+          "xpoints": 27.36,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 44,
+          "goals_for": 47,
+          "goals_against": 52,
+          "xg": 60.75,
+          "xga": 62.32,
+          "xpoints": 51.59,
+          "league_position": 14,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 21,
+      "configuration_slug": "lower-defensive-line",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Completed: same Lower defensive line test. 49 pts, 13th, xG 63.01, xGA 64.56, xGD −1.55. Won EFL Cup final 3–1 vs Man City (cup achievement, not evidence of league superiority).",
+      "experiment_comparison": null,
+      "interpretation": null,
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Hzu 4-2-4 High Press row 10",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 22,
+          "goals_for": 28,
+          "goals_against": 38,
+          "xg": 31.23,
+          "xga": 36.62,
+          "xpoints": 25,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 49,
+          "goals_for": 56,
+          "goals_against": 59,
+          "xg": 63.01,
+          "xga": 64.56,
+          "xpoints": 52.18,
+          "league_position": 13,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 22,
+      "configuration_slug": "standard-engagement",
+      "status": "sacked",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": "By 10 January, 20th at dismissal",
+      "notes": "Standard engagement only; sacked by 10 January (20th). Partial-season: 10 pts versus 28.09 xPTS, 8 GF versus 26.42 xG, xGD +0.32. No final-season stats; exclude from full-season averages.",
+      "experiment_comparison": null,
+      "interpretation": null,
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Hzu 4-2-4 High Press row 11",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "January at dismissal",
+          "contains_post_dismissal": false,
+          "points": 10,
+          "goals_for": 8,
+          "goals_against": 25,
+          "xg": 26.42,
+          "xga": 26.1,
+          "xpoints": 28.09,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 23,
+      "configuration_slug": "standard-engagement",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Standard engagement only; completed 69 pts, 2nd (6th xPTS ranking), GF 66, GA 42, xG 65.56, xGA 49.09, xGD +16.47. Strong result, possible positive variance.",
+      "experiment_comparison": null,
+      "interpretation": null,
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Hzu 4-2-4 High Press row 12",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 34,
+          "goals_for": 33,
+          "goals_against": 21,
+          "xg": 34,
+          "xga": 26.37,
+          "xpoints": 31.48,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 69,
+          "goals_for": 66,
+          "goals_against": 42,
+          "xg": 65.56,
+          "xga": 49.09,
+          "xpoints": 60.55,
+          "league_position": 2,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 24,
+      "configuration_slug": "standard-engagement",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Standard engagement only; completed 49 pts, 14th (8th xPTS ranking), GF 47, GA 47, xG 56.91, xGA 56.15, xGD +0.76. Second completed replicate; compare with Run 23 and baseline.",
+      "experiment_comparison": null,
+      "interpretation": null,
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Hzu 4-2-4 High Press row 13",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 26,
+          "goals_for": 25,
+          "goals_against": 26,
+          "xg": 30.9,
+          "xga": 27.96,
+          "xpoints": 29.82,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 49,
+          "goals_for": 47,
+          "goals_against": 47,
+          "xg": 56.91,
+          "xga": 56.15,
+          "xpoints": 53.18,
+          "league_position": 14,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 25,
+      "configuration_slug": "standard-engagement",
+      "status": "completed",
+      "source_status": "Completed",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "Completed: Standard line of engagement repeat; 45 pts, 15th, GF 46, GA 66, xG 54.34, xGA 62.33, xGD −7.99. Three completed Standard engagement runs average 54.33 pts, xGD +3.08; Run 22 sacked early and excluded from full-season averages.",
+      "experiment_comparison": null,
+      "interpretation": null,
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Hzu 4-2-4 High Press row 14",
+      "checkpoints": [
+        {
+          "checkpoint_type": "january",
+          "label": "10 January",
+          "contains_post_dismissal": false,
+          "points": 23,
+          "goals_for": 25,
+          "goals_against": 34,
+          "xg": 31.07,
+          "xga": 28.62,
+          "xpoints": 29.56,
+          "league_position": null,
+          "matches_played": null,
+          "notes": null
+        },
+        {
+          "checkpoint_type": "final",
+          "label": "End of season",
+          "contains_post_dismissal": false,
+          "points": 45,
+          "goals_for": 46,
+          "goals_against": 66,
+          "xg": 54.34,
+          "xga": 62.33,
+          "xpoints": 50.66,
+          "league_position": 15,
+          "matches_played": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "run_number": 26,
+      "configuration_slug": "trigger-press-more-often",
+      "status": "planned",
+      "source_status": "Planned",
+      "relegated": null,
+      "dismissal_note": null,
+      "notes": "New single-variable experiment: restore Hzu original baseline High Press and Much Lower Defensive Line. Change only Trigger Press Much More Often → More Often. Keep Counter-Press, all player roles and other team instructions unchanged. Compare against Runs 17–19.",
+      "experiment_comparison": null,
+      "interpretation": null,
+      "source_reference": "FM27_Brentford_Tactic_Tracker / Hzu 4-2-4 High Press row 15",
+      "checkpoints": []
+    }
+  ]
+}

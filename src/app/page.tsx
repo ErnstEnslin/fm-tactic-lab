@@ -107,7 +107,7 @@ export default async function Overview() {
 
         <PreviewInformation
           title="Data provenance"
-          message="Historical data was extracted from the original workbook."
+          message="Historical results come from the Brentford Google Sheets tracker."
         />
       </section>
     </>

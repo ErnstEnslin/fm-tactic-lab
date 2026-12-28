@@ -18,6 +18,7 @@ Maintain FM Tactic Lab. Read README.md and docs/REQUIREMENTS.md first, then the 
 - When switching agents, inspect Git status, the diff and recent commits.
 
 ## Documentation maintenance
+- For database changes, run `npm run test:db` and `npm run seed:dry-run`. Follow docs/DATA_IMPORT.md for migration and import boundaries. Local PostgreSQL checks use simulated identities and cannot replace real Supabase session tests.
 - Read the relevant section of docs/DEVELOPER_GUIDE.md. The guide describes implemented behaviour. The individual specifications and requested phase govern scope.
 - Update docs/DEVELOPER_GUIDE.md with changes to workflows, decisions, limitations and tests.
 - Review AGENTS.md and CLAUDE.md at each handoff. Keep shared working rules here and Claude-specific guidance in CLAUDE.md. Update affected guidance and README links when workflows change.
