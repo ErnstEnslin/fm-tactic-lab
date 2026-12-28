@@ -22,7 +22,7 @@ const projectColumns =
 const slugSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 
 // Preserve the owner's formation label while the hosted title still uses the old wording.
-function publicTitle(project: { slug: string; title: string }) {
+export function projectTitle(project: { slug: string; title: string }) {
   return project.slug === "brentford-fm27" &&
     project.title === "Brentford — Original tactic"
     ? "Brentford — Standard 4-2-3-1"
@@ -36,7 +36,7 @@ export async function publishedProjects() {
     .eq("published", true)
     .order("slug");
   if (result.error) throw Error("Could not load projects");
-  return result.data.map((p) => ({ ...p, title: publicTitle(p) }));
+  return result.data.map((p) => ({ ...p, title: projectTitle(p) }));
 }
 
 /** An unknown or unpublished slug has no public result. Request failures must propagate. */
@@ -71,7 +71,7 @@ export async function publishedDataset(slug: string) {
   return {
     project: {
       ...project.data,
-      title: publicTitle(project.data),
+      title: projectTitle(project.data),
       provenance: z
         .enum(["historical", "synthetic"])
         .parse(project.data.provenance),

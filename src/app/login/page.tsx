@@ -3,6 +3,8 @@ import { supabaseConfig } from "@/lib/supabase/config";
 import { Card } from "@/components/ui/card";
 import { signIn, signOut } from "./actions";
 import { Submit } from "./submit";
+import { isOwner } from "@/lib/auth/require-admin";
+import { redirect } from "next/navigation";
 
 export const metadata = { title: "Owner sign in" };
 
@@ -14,6 +16,7 @@ export default async function Page({ searchParams }: PageProps<"/login">) {
         message="Owner sign in is not configured."
       />
     );
+  if (await isOwner()) redirect("/admin");
   const { failed, denied } = await searchParams;
   return (
     <>

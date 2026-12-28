@@ -1,7 +1,7 @@
 # Architecture
 
 ## Stack and decisions
-Next.js App Router, React, TypeScript strict mode, Tailwind CSS, shadcn/ui source components, Recharts, Lucide React, Supabase PostgreSQL/Auth (supabase-js and @supabase/ssr), Zod, Vitest, Playwright, ESLint, npm, GitHub, Vercel. Use stable compatible package releases verified at scaffold time; pin lockfile and Node LTS compatible with installed Next. No separate Express service, ORM, Redux, custom auth, background worker or external football API. A small domain model and repository functions are sufficient.
+Next.js App Router, React, TypeScript strict mode, Tailwind CSS, shadcn/ui source components, Recharts, Lucide React, Supabase PostgreSQL/Auth (supabase-js and @supabase/ssr), Zod, Vitest, Playwright, ESLint, npm, GitHub, Vercel. Use stable compatible package releases verified at scaffold time; pin lockfile and Node LTS compatible with installed Next. No separate Express service, ORM, Redux, custom auth, background worker or external football API. A small domain model and repositories handle public reads. One application service coordinates owner run edits.
 
 ## Proposed tree
 ```
@@ -34,10 +34,9 @@ src/
   lib/
     supabase/{server,browser,session}.ts
     auth/require-admin.ts
-    data/{projects,configurations,runs}.ts
-    domain/{metrics,aggregates,comparison,types}.ts
-    validation/{project,configuration,run,checkpoint}.ts
-    format.ts
+    data/{projects,admin}.ts
+    services/runs.ts
+    domain/{metrics,selection,editor}.ts
   types/database.ts
   proxy.ts              # if installed Next version supports proxy.ts; otherwise middleware.ts
 supabase/migrations/
@@ -57,7 +56,7 @@ Route groups do not affect URLs. If scaffold chooses root app/ instead, consiste
 ## Data flow
 1. Public request -> server route parses project/run and filter parameters -> repository selects project + related configurations/runs/checkpoints (explicit columns), handles errors, converts DB numeric values into finite JS numbers or null -> pure domain calculations -> server-rendered content and serialisable arrays to chart/filter clients.
 2. Client selects metric/checkpoint/configurations -> pure domain function recomputes from same project dataset; update URL query using router or form for shareability (MVP require project/checkpoint/metric, compare selection optional). No hidden API key/proprietary data in payload. Keep related filter state together; derive values rather than duplicating state.
-3. Owner login -> cookie auth; protected layout + server action verify identity and allowlist; Zod parses fields -> Supabase call/RPC using caller's access token + RLS -> update -> revalidate relevant paths or router refresh, success/error display.
+3. Owner requests use the session client without shared caching. The layout, private read entry points and submission action each call requireAdmin. Project and configuration forms use Zod and direct repository calls. The [run service](../src/lib/services/runs.ts) checks existing checkpoint types, validates both stages with the domain parser and submits one save_run call through the repository. The database enforces RLS and transaction rollback. Successful writes revalidate the layout and redirect to the saved record.
 4. Seed import is one-off owner task from reviewed fixture. Production routes read Supabase, not static seed JSON; seed fixture is allowed in tests and temporary UI scaffold only. No silent fallback to fixture on DB errors.
 
 ## Domain interfaces

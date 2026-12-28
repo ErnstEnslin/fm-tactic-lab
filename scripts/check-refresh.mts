@@ -22,6 +22,17 @@ try {
   console.log("Sign in with the owner account within five minutes.");
   await page.waitForURL(origin + "/admin", { timeout: 300_000 });
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 850 });
+  const admin = page.getByRole("link", { name: "Admin", exact: true });
+  const signIn = page.getByRole("link", { name: "Owner sign in" });
+  await expect(admin).toHaveAttribute("aria-current", "page");
+  await page.getByRole("link", { name: "About", exact: true }).click();
+  await expect(page).toHaveURL(origin + "/about");
+  await page.reload();
+  await expect(admin).toBeVisible();
+  await expect(signIn).toHaveCount(0);
+  await admin.click();
+  await expect(page).toHaveURL(origin + "/admin");
 
   // Only adjust the SDK's local expiry hint in this isolated browser.
   // Never change signed tokens, the host clock or the project's Auth settings.
@@ -79,8 +90,11 @@ try {
   );
   await page.reload();
   await expect(page).toHaveURL(origin + "/admin/projects");
+  await expect(admin).toHaveAttribute("aria-current", "page");
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(origin + "/login");
+  await expect(signIn).toBeVisible();
+  await expect(admin).toHaveCount(0);
   await page.goto(origin + "/admin");
   await expect(page).toHaveURL(origin + "/login");
   console.log(

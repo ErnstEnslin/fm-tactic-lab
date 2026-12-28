@@ -1,8 +1,8 @@
 # FM Tactic Lab
 
-Overview, Experiments and Compare read published Supabase projects. Methodology and About explain the research and its limitations. Owner sign-in is available. Editing is planned. No public deployment.
+Overview, Experiments and Compare read published Supabase projects. Methodology and About explain the research and its limitations. The owner can manage projects, configurations, runs, checkpoints and publication. No public deployment.
 
-Independent Football Manager simulation research dashboard. A portfolio demonstration of React, Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Recharts, Supabase PostgreSQL/Auth, GitHub and Vercel. Visitors explore published results without an account. The protected admin area currently supports owner sign-in and sign-out.
+Independent Football Manager simulation research dashboard. A portfolio demonstration of React, Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Recharts, Supabase PostgreSQL/Auth, GitHub and Vercel. Visitors explore published results without an account. The [owner desk](docs/DEVELOPER_GUIDE.md#owner-desk) uses a private Supabase session and row-level security. Use a separate staging project for write tests.
 
 ## Start here
 

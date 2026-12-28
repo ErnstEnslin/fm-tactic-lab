@@ -1,4 +1,4 @@
-import { Brand, Drawer, Navigation } from "@/components/layout/navigation";
+import { Brand, Navigation } from "@/components/layout/navigation";
 import "@fontsource/anton/latin-400.css";
 import "@fontsource/fraunces/latin-900.css";
 import "./globals.css";
@@ -28,13 +28,7 @@ export default function RootLayout({
         <div className="mx-auto flex min-h-dvh max-w-450 flex-col px-4 sm:px-8">
           <header className="sticky top-0 z-10 flex h-17 items-center justify-between gap-12 border-b-5 border-double border-foreground bg-background xl:h-20">
             <Brand />
-            <div className="hidden grow xl:block">
-              <Navigation />
-            </div>
-
-            <div className="xl:hidden">
-              <Drawer />
-            </div>
+            <Navigation />
           </header>
 
           {/* The skip link can focus main without adding a stop to the Tab order. */}

@@ -25,6 +25,9 @@ export async function sessionClient(writable = false) {
   if (!config) throw Error("Supabase is not configured");
   const store = await cookies();
   return createServerClient<Database>(config.url, config.key, {
+    global: {
+      fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }),
+    },
     cookies: {
       getAll: () => store.getAll(),
       setAll(changes) {

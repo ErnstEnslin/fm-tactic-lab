@@ -1,10 +1,29 @@
 # FM Tactic Lab developer guide
 
-FM Tactic Lab helps visitors explore football simulation results. Overview, Experiments and Compare use three published historical Supabase projects. Methodology and About are static pages. The owner editor remains planned.
+FM Tactic Lab helps visitors explore football simulation results. Overview, Experiments and Compare use three published historical Supabase projects. Methodology and About are static pages. The owner desk manages research and publication.
 
 To check migration history with Supabase CLI 3.8.0, run `npx supabase migration list --remote` and compare the local and remote versions. Use `npx supabase db push --remote --dry-run` to preview pending files. Matching versions alone cannot verify access policies or detect manual schema edits.
 
 Read the [requirements](REQUIREMENTS.md) and [test matrix](TESTING.md).
+
+## Owner desk
+
+Sign in at `/login` with a provisioned owner account. Once verified, **Admin** replaces **Owner sign in** in the desktop header and mobile menu. Follow **Admin** from any public page to return to the desk. A verified owner visiting `/login` goes straight to `/admin`. The desk at `/admin` lists projects, configurations and runs. **Writes use the configured Supabase project.** Use an isolated instance for testing. Keep the populated research database read-only during verification.
+
+1. Create a private project, choose historical or synthetic provenance and use a unique lowercase slug. The editor keeps provenance fixed. The project form uses the same formation label as public pages. Unchanged titles are omitted from updates. Changing a slug affects bookmarks.
+2. Open **Manage configurations and runs**. Create a baseline configuration. To replace a baseline, clear the old flag first. These are separate saves, so make the project private first if the transition should be hidden.
+3. Choose **New run** or open a run number. Save both checkpoints together. Planned and abandoned runs can be unassigned. Planned runs cannot have checkpoints. Completed runs need a final observation. A sacked final must be flagged as post-dismissal. Preserve original source wording separately from normalised status. Mark discontinued runs abandoned to retain history.
+4. Review all saved fields, including notes and source references, before using the separate publication confirmation on the project page. Publication covers the entire project. Edits to an already published project are visible on the next public read. Sign out when finished.
+
+### Save workflow
+
+The [form](../src/components/admin/editor.tsx) uses React useActionState, controlled inputs and a focused error summary. Native resets are suppressed so failed submissions retain dropdown values. Dirty forms warn on reload and ordinary link navigation. Browser history navigation can still discard a draft. There is no autosave or conflict detection between tabs.
+
+The [Server Action](../src/app/admin/actions.ts) checks owner membership, validates its target and rejects duplicate fields. The [run service](../src/lib/services/runs.ts) loads existing checkpoint types and passes plain fields to [Zod validation](../src/lib/domain/editor.ts). Blank numeric inputs become null before conversion. Zero is recorded. A blank new stage is omitted, while clearing an existing one sends explicit nulls. Existing rows are never deleted. The [repository](../src/lib/data/admin.ts) calls the [transactional RPC](../supabase/migrations/20261228000200_save_run.sql) once with the owner's client. Revalidation and navigation follow a successful save.
+
+**Security checks.** The [owner access tests](../tests/unit/owner-access.test.ts) simulate Auth and membership responses to exercise the guard and the private navigation response. The [action tests](../tests/unit/admin.test.ts) check that every submission calls the guard. The local database suite runs the actual migrations using simulated identities. None of these tests establishes live Supabase cookie renewal or direct PostgREST permissions. Before release, repeat the [staging checks](TESTING.md#security--integration-release-blocker) using separate sessions. For denied updates, confirm the original values from the owner session even when the request reports success.
+
+**Regression check in isolated staging.** Create a synthetic project, add a baseline and submit a completed run with zero January points and a blank final. Verify the error, selected status and zero survive. Enter a final value, save, edit both stages and reload. Check public visibility before publication, while published and after unpublishing, including from the signed-in browser. Follow the [security matrix](TESTING.md) for independent role and session checks.
 
 ## Comparing configurations
 
@@ -12,7 +31,7 @@ The owner chose 10 January as the halfway checkpoint after 19 league matches. Th
 
 Open [Compare](http://localhost:3000/compare). Standard 4-2-3-1 defaults to its baseline and Standard width. In other projects the first available alternative is used when Standard width is absent. Farke has only one configuration, so the page links to the runs instead.
 
-The owner confirmed the original formation. The fixture uses Brentford — Standard 4-2-3-1. [Public reads](../src/lib/data/projects.ts) translate only the old hosted title for `brentford-fm27`. Remove that fallback once the hosted title is updated. Existing bookmarks and source notes are unchanged.
+The owner confirmed the original formation. The fixture uses Brentford — Standard 4-2-3-1. [Public and owner reads](../src/lib/data/projects.ts) translate only the old hosted title for `brentford-fm27`. Remove that fallback once the hosted title is updated. Existing bookmarks and source notes are unchanged.
 
 - [Research](../src/components/analytics/research.tsx) loads the published project on the server. The [selection validator](../src/lib/domain/selection.ts) checks the four URL slots a–d against that project's slugs. A and B are required with defaults. C and D are optional. Duplicate, unknown and repeated choices offer a reset.
 - [LiveFilters](../src/components/analytics/live-filters.tsx) reads the whole form, omits project defaults and clears slots on project change. History restores the validated selections. The [Compare page](../src/app/compare/page.tsx) computes the full project summary before selecting chart and table rows. Only chart values and labels cross into the interactive chart. A dashed line marks the reference when available.
@@ -50,7 +69,7 @@ See the [design system](DESIGN_SYSTEM.md) and [theme](../src/app/globals.css). T
 
 ### Architecture decision
 
-Keep repository functions in [projects.ts](../src/lib/data/projects.ts) and pure calculations in [metrics.ts](../src/lib/domain/metrics.ts). Server Components coordinate the reads and render the results. The owner chose to revisit a dedicated service layer in Phase 5 if owner workflows need shared coordination. Moving a synchronous calculation to a separate file makes it reusable and testable. It still runs before the result can render.
+Keep repository functions in [projects.ts](../src/lib/data/projects.ts) and pure calculations in [metrics.ts](../src/lib/domain/metrics.ts). Server Components coordinate the reads and render the results. Use the run service for editing the run and its observations together. Simple owner operations go straight from the validated action to a repository function. Moving a synchronous calculation to a separate file makes it reusable and testable. It still runs before the result can render.
 
 ### Shareable URLs
 
@@ -62,12 +81,12 @@ Run `npm test -- research-url` to check omission and encoding. The Edge research
 
 - The [public repository](../src/lib/data/projects.ts) uses a session-free client, explicitly requires publication and scopes child queries to the selected project. An unknown slug returns null. A database failure throws.
 - Without configuration, protected routes redirect to the unconfigured sign-in page.
-- [Proxy](../src/proxy.ts) refreshes cookies on login and admin requests. [Server actions](../src/app/login/actions.ts) validate login input and use fixed destinations. The [admin layout](../src/app/admin/layout.tsx) calls [requireAdmin](../src/lib/auth/require-admin.ts) to verify identity with Auth and check the user's own allowlist row. The editor remains a placeholder. Repeat the guard in each future private read and mutation because layouts can survive navigation.
+- [Proxy](../src/proxy.ts) refreshes cookies on login, admin and [owner status](../src/app/api/owner/route.ts) requests. The shared navigation checks this private, uncached boolean when the route changes or the window regains focus. No user details or private research are included. Public page rendering stays independent of the session. [Server actions](../src/app/login/actions.ts) validate login input and use fixed destinations. The [admin layout](../src/app/admin/layout.tsx) calls [requireAdmin](../src/lib/auth/require-admin.ts) to verify identity with Auth and check the user's own allowlist row. Private read entry points and the submission action repeat the guard because layouts can survive navigation.
 - [Local database checks](../scripts/local-db.mts) run the migrations in memory. After an approved migration, verify the linked target and run `npm run db:types` then `npm run typecheck`. The [generator](../scripts/generate-types.mts) reads the hosted public schema with Supabase CLI 3.8.0. Review and commit the [generated types](../src/types/database.ts) with the migration.
 - Copy the two variable names from [.env.example](../.env.example) into the ignored `.env.local`. Use the project URL and publishable key only. Restart Next.js after changing either. Keep passwords and privileged keys out of these settings.
 - For the [interactive non-admin check](../scripts/check-non-admin.mts), serve this checkout at `http://127.0.0.1:3000` with the same project settings. Set `$env:PLAYWRIGHT_CHANNEL = "msedge"` for installed Edge and run `npm run test:non-admin`. Enter a confirmed test account absent from `admin_users` in the new browser window. The test verifies identity, checks the membership RPC and filtered reads, visits five protected routes and signs out. It leaves research data untouched. Empty results alone cannot establish draft isolation. Use the [staging matrix](TESTING.md) for publication and write checks.
 - In PowerShell, set `$env:TEST_SUPABASE_AUTH = "1"` to opt into a failed login attempt against the configured Auth service. Run `npm run test:e2e -- tests/e2e/auth.spec.ts`, then `Remove-Item Env:TEST_SUPABASE_AUTH`. For the owner check, sign in at `/login`, reload `/admin`, sign out and revisit `/admin` directly. Expect a redirect to login after logout. Reloading alone does not prove token refresh.
-- With the same local server and browser channel, run [`npm run test:refresh`](../scripts/check-refresh.mts). Enter owner credentials only in the isolated browser. The test sets the SDK expiry hint in that context to the past, leaving the signed tokens intact. It checks that both tokens change, the expiry moves forward, the response prohibits caching, the next reload succeeds and logout protects the route. This exercises real renewal without waiting for natural token expiry. No traces or credentials are saved.
+- With the same local server and browser channel, run [`npm run test:refresh`](../scripts/check-refresh.mts). Enter owner credentials only in the isolated browser. The test checks navigation back from About, then sets the SDK expiry hint in that context to the past, leaving the signed tokens intact. It checks that both tokens change, the expiry moves forward, the response prohibits caching, the next reload succeeds and logout protects the route. This exercises real renewal without waiting for natural token expiry. No traces or credentials are saved.
 
 ## Where to make a change
 
