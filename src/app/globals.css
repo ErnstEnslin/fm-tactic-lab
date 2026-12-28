@@ -35,3 +35,43 @@
     cursor: pointer;
   }
 }
+@layer components {
+  .research {
+    @apply [overflow-wrap:anywhere];
+  }
+  .research h2 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+  .research a {
+    @apply font-medium text-primary hover:underline;
+  }
+  .research label {
+    @apply max-w-full text-xs font-medium text-muted-foreground;
+  }
+  .research select,
+  .research input:not([type="checkbox"]) {
+    @apply mt-1 block min-h-11 max-w-full rounded-lg border border-muted-foreground bg-muted px-3 text-sm text-foreground;
+  }
+  .research input[type="checkbox"] {
+    @apply size-4 accent-primary;
+  }
+  .research table {
+    @apply w-full text-left;
+  }
+  .research th,
+  .research td {
+    @apply border-b px-3 py-3 whitespace-nowrap first:pl-0 last:pr-0 last:text-right;
+  }
+  .research thead th {
+    @apply text-xs font-medium text-muted-foreground;
+  }
+  .research tbody tr {
+    @apply hover:bg-muted;
+  }
+  .research tbody tr:last-child > * {
+    @apply border-0;
+  }
+  .research .configuration {
+    @apply min-w-40 max-w-72 whitespace-normal;
+  }
+}

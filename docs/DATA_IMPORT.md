@@ -12,10 +12,12 @@ The owner selected FM27_Brentford_Tactic_Tracker in Google Sheets as the authori
 
 ## Mapping
 
-- Each series is a distinct unpublished historical Brentford FM27 Premier League project. Keep the original default slug `brentford-fm27` and add `-farke` and `-hzu` for the separate systems. Preserve global run numbers. Never pool projects for baseline comparisons. Exclude Run 27 entirely as an automation trial.
+- Each series is a distinct historical Brentford FM27 Premier League project. Keep the original default slug `brentford-fm27` and add `-farke` and `-hzu` for the separate systems. Preserve global run numbers. Never pool projects for baseline comparisons. Exclude Run 27 entirely as an automation trial.
 - Preserve raw status, notes and worksheet row references. Keep changed instructions on configurations, comparisons and interpretations on runs. Runs 9 and 10 are completed repeats of the same package. Runs 22–25 share the standard engagement configuration. Run 26 has a planned pressing change and no observations.
 - Map C–H and K–P to points, goals for, goals against, xG, xGA and xPTS respectively. Preserve precision, including Run 9 January xGA 26.026. Omit empty checkpoints. Missing metrics, season and matches played stay null. Position is final only. Preserve expected ranking annotations for Runs 23 and 24 in notes.
 - Runs 5 and 8 have confirmed relegations and post-dismissal finals. Other relegation values remain unknown. Run 22 has source status Completed but the notes record dismissal by 10 January. Normalise to sacked. The owner confirmed observations were taken at dismissal. Include January without a post-dismissal flag, keep 20th in notes and omit the final.
+
+The three hosted projects are now published. Local fixtures preserve the original unpublished defaults. The following procedure documents initial setup only.
 
 ## Seed procedure
 Use the three reviewed JSON fixtures in one transaction. The fixture is source-shaped: project, configurations, runs with nested checkpoints and configuration_slug; see exact keys. Validate with Zod before mapping. Strip configuration_slug and checkpoints from run insert payload; resolve project/config IDs; checkpoint run_id set from saved run. Use project slug, project_id+configuration slug, project_id+run_number, run_id+checkpoint_type as stable uniqueness keys. For initial import, use a transaction in SQL editor or an owner-run Supabase local/remote seed using explicitly authorised credentials. Generate seed SQL with escaped values and explicit columns, or use authenticated owner CLI script; do not commit secret keys.

@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("layout and keyboard navigation", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText(/Development preview/)).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 850 });
@@ -30,7 +30,9 @@ test("layout and keyboard navigation", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
 
-  await page.getByRole("link", { name: "Experiments" }).press("Enter");
+  await page
+    .getByRole("link", { exact: true, name: "Experiments" })
+    .press("Enter");
   await expect(
     page.getByRole("heading", { name: "Experiments" }),
   ).toBeVisible();

@@ -1,6 +1,6 @@
 # FM Tactic Lab developer guide
 
-FM Tactic Lab helps visitors explore football simulation results. Phase 2 adds database migrations, query helpers and an owner authentication shell to the Phase 1 preview. The hosted database contains three unpublished projects. Real owner and non-admin sessions have been exercised. The public dashboard and editor remain planned.
+FM Tactic Lab helps visitors explore football simulation results. The overview and experiment pages use three published historical Supabase projects. The owner editor, dedicated comparison and methodology pages remain planned.
 
 To check migration history with Supabase CLI 3.8.0, run `npx supabase migration list --remote` and compare the local and remote versions. Use `npx supabase db push --remote --dry-run` to preview pending files. Matching versions alone cannot verify access policies or detect manual schema edits.
 
@@ -17,21 +17,31 @@ npm ci
 npm run dev
 ```
 
-Use `npm ci` for a clean checkout. It replaces the installed dependency tree using [the lockfile](../package-lock.json). If dependencies are already installed, start with `npm run dev`. Open [localhost:3000](http://localhost:3000). Phase 1 requires no credentials or environment file.
+Use `npm ci` for a clean checkout. It replaces the installed dependency tree using [the lockfile](../package-lock.json). If dependencies are already installed, start with `npm run dev`. Open [localhost:3000](http://localhost:3000). Research pages need the two public settings described below. Missing settings trigger the error boundary.
 
 If VS Code cannot find npm after installing a version manager, reopen VS Code and check `Get-Command node,npm` in a fresh terminal. If the manager reports a missing Node 24 installation, check `nvm list` and install the project version alongside your usual default.
 
 ## Trace a request to the overview
 
 1. [RootLayout](../src/app/layout.tsx) provides the sidebar, mobile header, main landmark and footer. Next.js supplies the active page through `children`. The skip link targets `#main`, which accepts focus without joining the normal Tab sequence.
-2. [Overview](../src/app/page.tsx) runs on the server. Outside development it returns a disconnected placeholder with a methodology link before importing any fixture data. To check this locally, stop the development server, run `npm run build` and then `npm start`.
-3. In development the page loads the [historical fixture](../data/brentford-historical.json). The second array entry currently holds run 2. The page finds its final checkpoint and looks up the configuration by slug. If the fixture order changes, verify the selected run. This preview assumes the entry exists.
-4. The preview checks for a completed historical run with a final checkpoint free of post-dismissal results. The [metric components](../src/components/analytics/metrics.tsx) receive individual values. For example, `final.points` is 57 for run 2. The value describes one run. It is not the baseline mean.
-5. [PreviewInformation](../src/components/analytics/preview-information.tsx) receives a title and message. Each instance owns a boolean state and a unique ID. Toggling a panel updates `hidden` and `aria-expanded` without refetching the page.
+2. [Research](../src/components/analytics/research.tsx) resolves the project from published slugs. The default is `brentford-fm27`. [LiveFilters](../src/components/analytics/live-filters.tsx) reads the whole form when a dropdown or checkbox changes and pushes the URL without scrolling. A pending message appears while the server recalculates. Back and Forward restore the controls without remounting them. Without JavaScript a native GET button remains available. Try [January xPTS](http://localhost:3000/?checkpoint=january&metric=xpoints). The baseline has two values across four runs.
+3. The [repository](../src/lib/data/projects.ts) uses fresh anonymous reads even during an owner session. The hosted publication covers all 92 records, including nested notes and source references. Future additions to a published project are public too. Never put private material there.
+4. [Domain functions](../src/lib/domain/metrics.ts) filter by project and eligibility before calculating means and deltas. The [overview](../src/app/page.tsx) keeps final KPIs fixed and sends only per-run chart fields to [Recharts](../src/components/analytics/performance.tsx). Tooltips lead with the recorded configuration name. Run number and status distinguish repeated trials, followed by checkpoint, result and relevant caveats. The native disclosure opens the equivalent table. The optional dismissal control affects just this pair.
+5. [Experiments](../src/app/experiments/page.tsx) combines search, status and sorting on the server. Nulls sort last both ways. Search waits 300 ms after typing and replaces the current history entry. Enter submits immediately. Changing a dropdown includes the latest search text. Switching project keeps the filters, while Clear resets them within that project. The [detail page](../src/app/experiments/%5BrunId%5D/page.tsx) resolves the UUID through the published parent and keeps the project slug only for non-default projects, correcting mismatched links. The small project is read in full on each request. Revisit this if the datasets grow.
 
-## Phase 2 data and permissions
+### Architecture decision
 
-- The [public repository](../src/lib/data/projects.ts) uses a session-free client, explicitly requires publication and scopes child queries to the selected project. An unknown slug returns null. A database failure throws. The overview stays on the Phase 1 preview until Phase 3.
+Keep repository functions in [projects.ts](../src/lib/data/projects.ts) and pure calculations in [metrics.ts](../src/lib/domain/metrics.ts). Server Components coordinate the reads and render the results. The owner chose to revisit a dedicated service layer in Phase 5 if owner workflows need shared coordination. Moving a synchronous calculation to a separate file makes it reusable and testable. It still runs before the result can render.
+
+### Shareable URLs
+
+The [URL helper](../src/lib/research-url.ts) shares defaults with server validation. The original project, final checkpoint, points, run-number sort, descending order and empty search or status need no parameters. Returning to all defaults gives `/` or `/experiments`. An older bookmark with explicit defaults redirects before the data read. Non-default filters remain shareable, for example [Hzu January xG](http://localhost:3000/?project=brentford-fm27-hzu&checkpoint=january&metric=xg). Keep defaults stable because they define what existing short links mean.
+
+Run `npm test -- research-url` to check omission and encoding. The Edge research suite also exercises old bookmarks, clearing filters and Back navigation.
+
+## Data and permissions
+
+- The [public repository](../src/lib/data/projects.ts) uses a session-free client, explicitly requires publication and scopes child queries to the selected project. An unknown slug returns null. A database failure throws.
 - Without configuration, protected routes redirect to the unconfigured sign-in page.
 - [Proxy](../src/proxy.ts) refreshes cookies on login and admin requests. [Server actions](../src/app/login/actions.ts) validate login input and use fixed destinations. The [admin layout](../src/app/admin/layout.tsx) calls [requireAdmin](../src/lib/auth/require-admin.ts) to verify identity with Auth and check the user's own allowlist row. The editor remains a placeholder. Repeat the guard in each future private read and mutation because layouts can survive navigation.
 - [Local database checks](../scripts/local-db.mts) run the migrations in memory. After an approved migration, verify the linked target and run `npm run db:types` then `npm run typecheck`. The [generator](../scripts/generate-types.mts) reads the hosted public schema with Supabase CLI 3.8.0. Review and commit the [generated types](../src/types/database.ts) with the migration.
@@ -47,21 +57,22 @@ If VS Code cannot find npm after installing a version manager, reopen VS Code an
 | Add a navigation entry | [Navigation](../src/components/layout/navigation.tsx) and [route matching](../src/lib/navigation.ts) | The URL drives selection, including Back and Forward. Nested details keep their parent active. Similar prefixes must stay distinct. |
 | Change mobile navigation | [Sheet](../src/components/ui/sheet.tsx) | Radix manages dialog focus and Escape. Drawer links close the sheet on activation. Check focus restoration. |
 | Adjust colours or spacing | [Global tokens](../src/app/globals.css), [Card](../src/components/ui/card.tsx), [Badge](../src/components/ui/badge.tsx) and [cn](../src/lib/utils.ts) | Pass defaults before caller classes. Preserve forwarded HTML attributes such as `id` and `hidden`. Use labels alongside colour. |
-| Change recovery actions | [PageHeader and Placeholder](../src/components/layout/page-header.tsx) | The default link returns to the overview. Both overview fallbacks supply a destination explicitly to avoid a self-link. |
+| Change recovery actions | [PageHeader and Placeholder](../src/components/layout/page-header.tsx) | The default link returns to the overview. Unknown projects link to published research. |
 | Handle waiting or failure | [Loading](../src/app/loading.tsx), [error](../src/app/error.tsx) and [not found](../src/app/not-found.tsx) | Announce waiting, offer retry for unexpected failures and provide a route back for missing pages. Keep a successful empty result distinct from a failed request. |
 
 ### Data rules to carry forward
 
-The initial import is complete. All three projects remain unpublished. Anonymous queries should return empty results until the owner approves publication. The dry run checks local files only. Never replay the initial import over existing data. Review subsequent changes against the stored rows using project slug, configuration slug, run number and checkpoint type.
+The initial import is complete. Anonymous access was verified after publication for three projects, 15 configurations, 26 runs and 48 checkpoints. The dry run checks local files only. Never replay the initial import over existing data. Review subsequent changes against the stored rows using project slug, configuration slug, run number and checkpoint type.
 
-Run `npm run seed:dry-run` to validate all three [Google Sheets extracts](DATA_IMPORT.md) as one offline batch. The original project remains the preview. Each tactical system owns its baseline and run assignments. Review changes to the source and update fixture expectations together. The owner excluded the automation trial.
+Run `npm run seed:dry-run` to validate all three [Google Sheets extracts](DATA_IMPORT.md) as one offline batch. The original project is the default. Each tactical system owns its baseline and run assignments. Review changes to the source and update fixture expectations together. The owner excluded the automation trial.
 
+- Keep observations, means and deltas at full precision until display. The formatter removes floating-point noise before rounding decimal ties away from zero. For example, the Farke final xG values 46.62 and 45.65 average 46.135 and display as 46.14. Run `npm test -- -t "rounds historical"` for six regression cases.
 - Only `null` means a metric was not recorded. A truthiness check also rejects zero and would misreport a goalless result.
 - The actual, expected and neutral variants control presentation. A higher value can be detrimental for metrics such as goals conceded.
 - Historical and synthetic projects stay separate. Provenance identifies the source. Publication controls visibility. The local fixture is unpublished and must never become a fallback for a failed public query.
 - Runs 5 and 8 contain final club totals after dismissal. Their earlier January figures illustrate why checkpoint eligibility matters. Run 22 was measured at dismissal. It contributes only to January. Preserve its source status alongside the normalised dismissal.
 
-See [data import](DATA_IMPORT.md) and [comparison rules](REQUIREMENTS.md#comparison-rules-authoritative) before implementing calculations. The preview guard is limited to one layout example. Shared eligibility and aggregation functions are planned for Phase 3.
+See [data import](DATA_IMPORT.md) and [comparison rules](REQUIREMENTS.md#comparison-rules-authoritative) for the calculation rules.
 
 ## Verify a change
 
@@ -87,6 +98,7 @@ The channel setting selects installed Edge for this PowerShell session. For Play
 | [Metric tests](../tests/unit/metrics.test.tsx) | A zero became missing, a warning lost its text or a variant received the wrong class. Static markup checks cannot establish visual contrast. |
 | [Navigation tests](../tests/unit/navigation.test.ts) | A pathname matched an unrelated prefix. Add a row to the parameterised cases when fixing a routing edge case. |
 | [Shell tests](../tests/e2e/shell.spec.ts) | Page overflow, broken skip navigation or lost drawer focus. Review generated screenshots in `test-results/` at 375 and 1440 pixels. |
-| [Panel tests](../tests/e2e/preview-information.spec.ts) | A keyboard action failed, toggles shared state or a collapsed panel disappeared from the DOM. |
+| [Research tests](../tests/unit/research.test.ts) | A missing observation changed a denominator, or a dismissal changed a mean. |
+| [Research journeys](../tests/e2e/research.spec.ts) | With the published historical data configured, check the chart, keyboard disclosure, filters, refresh, details and invalid links. |
 
-When the real overview replaces the preview, update the preview-specific tests in the same change. Preserve checks for keyboard access, independent controls and meaningful data disclosure where those behaviours remain.
+Run `npm test -- research` for offline analytics checks. Use `npm run test:e2e -- tests/e2e/research.spec.ts` with the settings above for read-only browser checks. The old preview and its custom disclosure tests were retired together.

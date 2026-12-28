@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { researchUrl } from "@/lib/research-url";
+import { Suspense } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   BookOpen,
   ChartNoAxesColumn,
@@ -42,6 +44,14 @@ export function Brand() {
 
 /** Drawer links close the sheet on activation. Desktop links stay in the sidebar. */
 export function Navigation({ drawer = false }: { drawer?: boolean }) {
+  return (
+    <Suspense>
+      <Links drawer={drawer} />
+    </Suspense>
+  );
+}
+function Links({ drawer }: { drawer: boolean }) {
+  const project = useSearchParams().get("project");
   // Derive selection from the router so Back and Forward also update the highlight.
   const path = usePathname();
   return (
@@ -50,7 +60,11 @@ export function Navigation({ drawer = false }: { drawer?: boolean }) {
         const active = isActiveRoute(path, href);
         const link = (
           <Link
-            href={href}
+            href={
+              project && href !== "/login"
+                ? researchUrl(href, { project })
+                : href
+            }
             aria-current={active ? "page" : undefined}
             className="flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium text-muted-foreground hover:bg-muted hover:text-foreground aria-[current]:bg-primary/10 aria-[current]:text-primary"
           >

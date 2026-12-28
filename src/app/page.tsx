@@ -1,115 +1,239 @@
-import { PageHeader, Placeholder } from "@/components/layout/page-header";
+import Link from "next/link";
+import { researchUrl } from "@/lib/research-url";
 import {
-  ProvenanceBadge,
-  StatCard,
-  StatusBadge,
-} from "@/components/analytics/metrics";
+  Research,
+  Controls,
+  RunTable,
+  Table,
+  type Query,
+} from "@/components/analytics/research";
+import { StatCard } from "@/components/analytics/metrics";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { PreviewInformation } from "@/components/analytics/preview-information";
+import { Performance } from "@/components/analytics/performance";
+import {
+  overview,
+  display,
+  format,
+  signed,
+  metrics,
+  checkpoints,
+  observation,
+  statuses,
+  lowerBetter,
+  type Filters,
+  type Metric,
+  type summarise,
+} from "@/lib/domain/metrics";
+import type { Dataset } from "@/lib/data/projects";
 
-export default async function Overview() {
-  // The fixture is unpublished. Keep its import behind this guard and never
-  // use it as a fallback when a production data request fails.
-  if (process.env.NODE_ENV !== "development") {
-    return (
-      <Placeholder
-        title="Overview"
-        message="The research dashboard is in development. No project is connected yet."
-        href="/methodology"
-        linkLabel="Research methodology"
-      />
-    );
-  }
-
-  const { default: fixture } =
-    await import("../../data/brentford-historical.json");
-  // Run 2 has both actual and expected points for the single-run layout preview.
-  const run = fixture.runs[1];
-  const final = run.checkpoints.find((c) => c.checkpoint_type === "final");
-  const configuration = fixture.configurations.find(
-    (c) => c.slug === run.configuration_slug,
+function coverage(s: ReturnType<typeof summarise>, key: Metric) {
+  return (
+    "n=" +
+    s.n +
+    " of " +
+    s.total +
+    (s.n === 1
+      ? " · single run"
+      : s.n > 1
+        ? " · range " + display(s.min, key) + " to " + display(s.max, key)
+        : "")
   );
-  // A club's final totals can include matches played after the manager left.
-  if (
-    !final ||
-    final.contains_post_dismissal ||
-    run.status !== "completed" ||
-    fixture.project.provenance !== "historical"
-  ) {
-    return (
-      <Placeholder
-        title="Overview"
-        message="Preview unavailable."
-        href="/methodology"
-        linkLabel="Research methodology"
-      />
+}
+export default function Overview({ searchParams }: { searchParams: Query }) {
+  return (
+    <Research query={searchParams}>
+      {(data, f) => <Dashboard data={data} f={f} />}
+    </Research>
+  );
+}
+function Dashboard({ data, f }: { data: Dataset; f: Filters }) {
+  const { runs, project, configurations } = data;
+  const { metric, checkpoint } = f;
+  const { baseline, groups, finalBaseline, finals, assigned, finished } =
+    overview(project.id, runs, configurations, checkpoint, metric);
+  const label = metrics[metric];
+  const stage = checkpoints[checkpoint];
+  const ordered = runs.toReversed();
+  const rows = ordered.map((r) => {
+    const { excluded, value } = observation(
+      r,
+      checkpoint,
+      metric,
+      !!f.excluded,
     );
-  }
-
+    const base = baseline?.config.id === r.configuration_id;
+    const name =
+      String(r.run_number) + (base ? "*" : "") + (excluded ? "†" : "");
+    return {
+      label: name,
+      value,
+      fill: excluded
+        ? "var(--color-muted-foreground)"
+        : base
+          ? "var(--color-series-3)"
+          : metric.startsWith("x")
+            ? "var(--color-expected)"
+            : "var(--color-actual)",
+      configuration: r.name,
+      detail: "Run " + r.run_number + " · " + statuses[r.status],
+      baseline: base,
+      dismissal: excluded,
+      synthetic: project.provenance === "synthetic",
+      result: excluded && !f.excluded ? "Excluded" : display(value, metric),
+    };
+  });
+  const count = rows.filter((r) => r.value !== null).length;
+  const url = researchUrl("/experiments", {
+    project: project.slug,
+    checkpoint,
+    metric,
+  });
   return (
     <>
-      <PageHeader title="Overview" />
-      <section aria-label="Development preview" className="space-y-5">
-        <Card className="border-l-4 border-l-primary p-6">
-          <div className="mb-4 flex flex-wrap gap-2">
-            <Badge className="bg-warning/10 text-warning">
-              Development preview · Local fixture
-            </Badge>
-            <ProvenanceBadge source={fixture.project.provenance} />
-          </div>
-
-          <h2 className="text-2xl font-semibold tracking-tight">
-            {fixture.project.title}
-          </h2>
-
-          <p className="mt-2 text-muted-foreground">
-            {fixture.project.game_version} · {fixture.project.league}
-          </p>
-        </Card>
-
-        <div className="flex flex-wrap items-center gap-3 pt-3">
-          <h2 className="text-lg font-semibold">
-            Run {run.run_number} · {configuration?.name}
-          </h2>
-
-          <StatusBadge status={run.status} />
-        </div>
-
-        <div className="grid gap-4 min-[360px]:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="Points" value={final.points} caption={final.label} />
-
-          <StatCard
-            label="Expected points"
-            value={final.xpoints}
-            caption={final.label}
-            variant="expected"
-          />
-
-          <StatCard
-            label="Goals for"
-            value={final.goals_for}
-            caption={final.label}
-          />
-
-          <StatCard
-            label="Goals against"
-            value={final.goals_against}
-            caption={final.label}
-            variant="neutral"
-          />
-        </div>
-
-        <PreviewInformation
-          title="Preview information"
-          message="This layout preview shows a single simulation run."
+      <section
+        aria-label="Project totals"
+        className="grid gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4"
+      >
+        <StatCard
+          label="Baseline final points"
+          value={finalBaseline.mean === null ? "—" : format(finalBaseline.mean)}
+          caption={
+            finalBaseline.n
+              ? coverage(finalBaseline, "points")
+              : "Baseline unavailable"
+          }
         />
-
-        <PreviewInformation
-          title="Data provenance"
-          message="Historical results come from the Brentford Google Sheets tracker."
+        <StatCard
+          label="Best final points"
+          value={finals.max}
+          caption={finals.n + " eligible of " + runs.length + " runs"}
+        />
+        <StatCard
+          label="Finished runs"
+          variant="neutral"
+          value={finished}
+          caption={"Of " + runs.length + " runs · completed or sacked"}
+        />
+        <StatCard
+          label="Configurations"
+          variant="neutral"
+          value={assigned}
+          caption={"With runs · " + configurations.length + " total"}
         />
       </section>
+      <section className="grid gap-5 lg:grid-cols-3">
+        <Card className="min-w-0 space-y-4 lg:col-span-2">
+          <h2>Performance by run</h2>
+          <Controls slug={project.slug} f={f} />
+          <p aria-live="polite" className="text-muted-foreground">
+            {stage} · {label} ({metric.includes("points") ? "points" : "goals"})
+            · {count} of {runs.length} runs
+          </p>
+          {count ? (
+            <Performance rows={rows} unit={label} stage={stage} />
+          ) : (
+            <p>No recorded values match this selection.</p>
+          )}
+          <p className="text-xs text-muted-foreground">
+            Run number · <span className="text-series-3">* Baseline</span>{" "}
+            {rows.some((r) => r.label.endsWith("†")) && (
+              <>
+                · † Post-dismissal totals{" "}
+                {f.excluded ? "shown for context only" : "excluded"}
+              </>
+            )}
+          </p>
+          <details>
+            <summary className="cursor-pointer py-3 font-medium text-primary">
+              View data table
+            </summary>
+            <RunTable
+              title="Performance by run"
+              runs={ordered}
+              slug={project.slug}
+              f={f}
+            />
+          </details>
+        </Card>
+        <Card className="space-y-4">
+          <h2>Baseline summary</h2>
+          <p>{baseline?.config.name}</p>
+          <div className="rounded-lg bg-muted p-4">
+            <p className="text-muted-foreground">
+              {stage} · Mean {label}
+            </p>
+            <p className="my-2 text-3xl font-semibold text-series-3">
+              {baseline?.n ? format(baseline.mean) : "Baseline unavailable"}
+            </p>
+            {baseline && <p>{coverage(baseline, metric)}</p>}
+          </div>
+          <p className="leading-6 text-muted-foreground">
+            Final means include completed runs only. January includes
+            observations recorded before or at dismissal.
+          </p>
+          <p className="leading-6 text-muted-foreground">
+            Missing values are omitted. Match counts are unavailable, so totals
+            cannot be compared per match.
+          </p>
+        </Card>
+      </section>
+      <Card>
+        <h2>Configuration results</h2>
+        <p className="my-2 text-muted-foreground">
+          {stage} · Mean {label} minus baseline ·{" "}
+          {lowerBetter(metric) ? "Lower" : "Higher"} is better. Differences do
+          not establish cause.
+        </p>
+        <Table
+          title="Configuration results"
+          columns={[
+            "Configuration",
+            "Run status",
+            "Sample",
+            "Mean " + label,
+            "Delta",
+          ]}
+        >
+          {groups.map((g) => (
+            <tr key={g.config.id}>
+              <th scope="row" className="configuration">
+                {g.config.name}
+                {g.config.is_baseline ? " *" : ""}
+              </th>
+              <td>
+                {Array.from(
+                  new Set(g.runs.map((r) => statuses[r.status])),
+                ).join(", ") || "No runs"}
+              </td>
+              <td>{coverage(g, metric)}</td>
+              <td>{format(g.mean)}</td>
+              <td
+                className={
+                  !g.delta
+                    ? ""
+                    : g.delta < 0 === lowerBetter(metric)
+                      ? "text-primary"
+                      : "text-negative"
+                }
+              >
+                {signed(g.delta)}
+              </td>
+            </tr>
+          ))}
+        </Table>
+      </Card>
+      <Card>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2>Recent runs</h2>
+          <Link href={url}>All experiments →</Link>
+        </div>
+        <RunTable
+          title="Recent runs"
+          slug={project.slug}
+          runs={runs.slice(0, 5)}
+          f={{ ...f, excluded: undefined }}
+        />
+      </Card>
     </>
   );
 }

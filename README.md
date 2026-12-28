@@ -1,8 +1,8 @@
 # FM Tactic Lab
 
-The application shell, database and protected sign-in are implemented. The analytics dashboard and editor are planned. No public deployment.
+The overview and experiment browser read published Supabase projects. Owner sign-in is available. Editing is planned. No public deployment.
 
-Independent Football Manager simulation research dashboard. A portfolio demonstration of React, Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Recharts, Supabase PostgreSQL/Auth, GitHub and Vercel. Public visitors explore real test results without accounts; the owner manages data in a protected admin area.
+Independent Football Manager simulation research dashboard. A portfolio demonstration of React, Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Recharts, Supabase PostgreSQL/Auth, GitHub and Vercel. Visitors explore published results without an account. The protected admin area currently supports owner sign-in and sign-out.
 
 ## Start here
 
@@ -12,10 +12,10 @@ The [developer guide](docs/DEVELOPER_GUIDE.md) covers local environment settings
 
 1. Read [requirements](docs/REQUIREMENTS.md) and [design system](docs/DESIGN_SYSTEM.md).
 2. Read [architecture](docs/ARCHITECTURE.md), [database](docs/DATABASE.md) and [data import](docs/DATA_IMPORT.md).
-3. Use Node 24 and run `npm ci` then `npm run dev`. The preview works without credentials. See the developer guide for Supabase settings.
+3. Use Node 24, run `npm ci`, configure the public Supabase settings in the developer guide, then run `npm run dev`.
 4. Follow the [testing guide](docs/TESTING.md).
 
-Three unpublished [historical extracts](docs/DATA_IMPORT.md) follow the owner-reviewed Brentford Google Sheets tracker. Run `npm run seed:dry-run` to validate all three offline. Keep source files private and review all notes before publishing. Import and publication require separate approval.
+Three local [historical extracts](docs/DATA_IMPORT.md) follow the owner-reviewed Brentford Google Sheets tracker. Run `npm run seed:dry-run` to validate all three offline. Keep source files private and review all notes before publishing. All three hosted projects are published. The fixtures retain unpublished import defaults. Do not replay the import.
 
 ## MVP finish line
 

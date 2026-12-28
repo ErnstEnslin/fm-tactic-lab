@@ -1,3 +1,4 @@
+import { statuses } from "@/lib/domain/metrics";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { History, TriangleAlert } from "lucide-react";
@@ -7,18 +8,9 @@ type StatVariant = "actual" | "expected" | "neutral";
 
 type StatCardProps = {
   label: string;
-  value: number | null;
+  value: number | string | null;
   caption: string;
   variant?: StatVariant;
-};
-
-const statuses = {
-  completed: "Completed",
-  sacked: "Sacked",
-  planned: "Planned",
-  partial: "Partial",
-  in_progress: "In progress",
-  abandoned: "Abandoned",
 };
 
 const variantClasses: Record<StatVariant, string> = {

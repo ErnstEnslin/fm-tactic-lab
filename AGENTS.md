@@ -22,6 +22,7 @@ Maintain FM Tactic Lab. Read README.md and docs/REQUIREMENTS.md first, then the 
 - Read the relevant section of docs/DEVELOPER_GUIDE.md. The guide describes implemented behaviour. The individual specifications and requested phase govern scope.
 - Update docs/DEVELOPER_GUIDE.md with changes to workflows, decisions, limitations and tests.
 - Review AGENTS.md and CLAUDE.md at each handoff. Keep shared working rules here and Claude-specific guidance in CLAUDE.md. Update affected guidance and README links when workflows change.
+- Keep the populated research database read-only during verification. Use isolated staging for write tests. Never replay the initial import or use fixtures as a runtime fallback.
 - Use concise UK English JSDoc for non-obvious contracts and inline comments for edge cases, data integrity, accessibility or authorisation decisions. Update comments when the behaviour changes. Check local links and keep credentials and private paths out of examples.
 
 ## Definition of done
