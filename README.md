@@ -1,27 +1,64 @@
 # FM Tactic Lab
 
-Overview, Experiments and Compare read published Supabase projects. Methodology and About explain the research and its limitations. The owner can manage projects, configurations, runs, checkpoints and publication. No public deployment.
+Explore 26 Football Manager simulation runs across three Brentford tactic studies. Pick a checkpoint, inspect an individual run or compare configurations against their own baseline. The dashboard shows how many observations support each result.
 
-Independent Football Manager simulation research dashboard. A portfolio demonstration of React, Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Recharts, Supabase PostgreSQL/Auth, GitHub and Vercel. Visitors explore published results without an account. The [owner desk](docs/DEVELOPER_GUIDE.md#owner-desk) uses a private Supabase session and row-level security. Use a separate staging project for write tests.
+**Release status** · Local application with published research data. Public deployment is pending. [Testing and release checks](docs/TESTING.md)
 
-## Start here
+![Desktop overview showing four baseline runs averaging 60.25 points and 12 eligible finals](docs/images/overview-1440.png)
 
-See the [developer guide](docs/DEVELOPER_GUIDE.md) for the implementation.
+[View the mobile dashboard](docs/images/overview-375.png)
 
-The [developer guide](docs/DEVELOPER_GUIDE.md) covers local environment settings, hosted type generation and opt-in authentication checks.
+## Try the research
 
-1. Read [requirements](docs/REQUIREMENTS.md) and [design system](docs/DESIGN_SYSTEM.md).
-2. Read [architecture](docs/ARCHITECTURE.md), [database](docs/DATABASE.md) and [data import](docs/DATA_IMPORT.md).
-3. Use Node 24, run `npm ci`, configure the public Supabase settings in the developer guide, then run `npm run dev`.
-4. Follow the [testing guide](docs/TESTING.md).
+- **Overview** — Standard 4-2-3-1 has four completed baseline runs with 56, 57, 67 and 61 points. The baseline mean is 60.25.
+- **Experiments** — Open run 5 to see why final club totals after dismissal need a warning. The January checkpoint was set after 19 matches. Missing observations stay missing.
+- **Compare** — Standard width scored 49 points in one run, 11.25 below the baseline mean. Small samples and uncontrolled factors limit what this difference can tell us. Comparisons stay within a project.
+- **Owner desk** — A provisioned owner manages private projects, configurations, runs and publication. There is no public registration flow.
 
-Three local [historical extracts](docs/DATA_IMPORT.md) follow the owner-reviewed Brentford Google Sheets tracker. Run `npm run seed:dry-run` to validate all three offline. Keep source files private and review all notes before publishing. All three hosted projects are published. The fixtures retain unpublished import defaults. Do not replay the import.
+## How it works
 
-## MVP finish line
+```mermaid
+flowchart TD
+  Visitor[Public URL and filters] --> Pages[Next.js Server Components]
+  Pages --> Reads[Published reads with anonymous client]
+  Reads --> DB[(Supabase PostgreSQL with RLS)]
+  Reads --> Domain[Pure TypeScript calculations]
+  Domain --> UI[React tables and Recharts]
+  Owner[Owner form] --> Actions[Server Actions with Auth and Zod]
+  Actions --> Service[Run service]
+  Service --> RPC[Transactional save_run]
+  RPC --> DB
+  Actions --> Other[Project and configuration writes]
+  Other --> DB
+```
 
-- Public overview, run browser/details, configuration comparison, methodology and about pages.
-- Mobile-friendly dark football-analytics style; usable charts and accessible tables.
-- Real historical results; missing values and post-dismissal warnings handled correctly.
-- Owner-only login, create/edit runs and checkpoints, create/edit configurations; no public registration.
-- RLS and server-side authorisation tested, plus automated analytics tests and production build.
-- Public personal GitHub repo + Vercel URL, honest README/screenshots and portfolio walkthrough.
+Next.js App Router renders the pages. Interactive controls update URL parameters so a comparison can be bookmarked. Tailwind CSS and shadcn/ui provide styling and controls. Supabase Auth identifies the user. Server checks and database row-level security enforce owner access independently.
+
+## Run locally
+
+1. Install Node.js 24 and run `npm ci`.
+2. Copy `.env.example` to `.env.local`. Supply `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the same Supabase project. Never supply a service key.
+3. For a fresh database, review the [setup guide](docs/DEPLOYMENT.md) and apply both [migrations](supabase/migrations) in order. Provision an owner as described in the setup guide. An empty database has no sample results.
+4. Run `npm run dev` and open [localhost:3000](http://localhost:3000). In staging, sign in to create a synthetic project, add a baseline and record a run. Publish only reviewed test data.
+
+The historical series come from the owner's Google Sheets tracker. [Data mapping](docs/DATA_IMPORT.md) explains exclusions and provenance. Fixtures support offline validation. Never replay the original import against the populated research database.
+
+## Verification
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run test:db
+npm run seed:dry-run
+npm run build
+npm run test:e2e
+```
+
+The public Playwright journeys expect the published historical series. See the [developer guide](docs/DEVELOPER_GUIDE.md#verify-a-change) for Edge, server reuse and authentication checks. The local PostgreSQL suite simulates identities. Use [isolated staging](docs/TESTING.md) for real sessions and write tests.
+
+## Project ownership
+
+The owner ran and recorded the experiments, defined the checkpoint and dismissal rules, selected the design and reviewed the implementation. Codex assisted with code, tests, documentation and verification. The [developer guide](docs/DEVELOPER_GUIDE.md) traces decisions and limitations.
+
+Independent fan-made analytics. Not affiliated with Sports Interactive or SEGA.
