@@ -1,5 +1,7 @@
 # FM Tactic Lab
 
+[![CI](https://github.com/ErnstEnslin/fm-tactic-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ErnstEnslin/fm-tactic-lab/actions/workflows/ci.yml)
+
 Explore 26 Football Manager simulation runs across three Brentford tactic studies. Pick a checkpoint, inspect an individual run or compare configurations against their own baseline. The dashboard shows how many observations support each result.
 
 **Release status** · Local application with published research data. Public deployment is pending. [Testing and release checks](docs/TESTING.md)
