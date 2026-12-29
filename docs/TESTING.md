@@ -2,6 +2,10 @@
 
 Check for misleading results, broken filters, inaccessible controls and unauthorised access. Use Vitest for pure domain and validation functions; Playwright for critical browser journeys; real local/staging Supabase for security integration. Do not use mocked tests as proof of RLS.
 
+## Published project selection
+
+On synthetic-only staging, open Overview, Experiments and Compare without parameters. Check the synthetic label on each. Open `/?project=brentford-fm27` and follow the unavailable project recovery link. [Project selection tests](../tests/unit/project-default.test.ts) also cover historical preference and the empty state.
+
 ## Local checks
 ```sh
 npm run lint             # eslint .
