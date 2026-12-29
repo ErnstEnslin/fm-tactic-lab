@@ -67,4 +67,15 @@ The public Playwright journeys expect the published historical series. See the [
 
 I ran the simulations, defined the research rules, selected the design and reviewed the implementation. My code contributions include metric variants, navigation matching, recovery links and additional tests. Codex assisted with code, tests, documentation and verification. The [developer guide](docs/DEVELOPER_GUIDE.md) traces decisions and limitations.
 
+## Licence
+
+The [MIT licence](LICENSE) covers the application source code, scripts, database migrations, tests and accompanying technical documentation.
+
+The MIT grant excludes the following material, wherever it appears in this repository or the application:
+
+- **Research data** — the [historical datasets](data/), simulation results, research notes and source annotations.
+- **Original visual assets and branding** — the [floodlights illustration](public/floodlights.png), [dashboard screenshots](docs/images/), FM Tactic Lab name and wordmark.
+
+For permission to reuse excluded material, contact the relevant rights holder. This notice does not claim ownership of facts or limit uses already permitted by law. Third-party software, fonts and other materials retain their own licences.
+
 Independent fan-made analytics. Not affiliated with Sports Interactive or SEGA.
