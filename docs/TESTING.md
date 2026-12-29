@@ -1,6 +1,6 @@
 # Testing and quality gates
 
-Check for misleading data, broken filters, inaccessible controls, weak permissions. Use Vitest for pure domain and validation functions; Playwright for critical browser journeys; real local/staging Supabase for security integration. Do not use mocked tests as proof of RLS.
+Check for misleading results, broken filters, inaccessible controls and unauthorised access. Use Vitest for pure domain and validation functions; Playwright for critical browser journeys; real local/staging Supabase for security integration. Do not use mocked tests as proof of RLS.
 
 ## Local checks
 ```sh
@@ -14,7 +14,11 @@ npm run build            # next build
 ```
 For interactive checks use `npm run test:non-admin` and `npm run test:refresh` with separate sign-ins. See the [developer guide](DEVELOPER_GUIDE.md) for local server, live Auth and Edge settings.
 
-Record versions/commands and actual results. Install Playwright browser on development machine using documented CLI. Don't require live production credentials in GitHub Actions; local unit tests on push/PR, e2e can run on separate approved staging with seeded data. Never run tests that mutate real production data.
+## Continuous integration
+
+The [verify job](../.github/workflows/ci.yml) runs on Ubuntu for pull requests into `main` and pushes to `main`. It uses read-only repository access, Node 24 and `npm ci`. Each command must succeed before the next runs. Vitest uses in-memory PostgreSQL for the database suite. The fixture dry run validates all 92 rows offline. The build checks that no live configuration is needed at build time.
+
+CI does not run Playwright, authenticate users, apply hosted migrations or deploy. Run browser and session checks separately using the [developer guide](DEVELOPER_GUIDE.md#release-verification). Record the results and any skipped checks in the pull request.
 
 ## Unit tests (mandatory)
 | Case | Expected |

@@ -1,3 +1,3 @@
 @AGENTS.md
 
-Follow [AGENTS.md](AGENTS.md) for shared instructions. Inspect the working tree and recent commits before editing. Use the [developer guide](docs/DEVELOPER_GUIDE.md) to trace the implementation.
+Use [AGENTS.md](AGENTS.md) for shared repository rules. Inspect the working tree and recent commits before editing. Refer to the [developer guide](docs/DEVELOPER_GUIDE.md) for the current implementation and the [test matrix](docs/TESTING.md) for verification. Keep Claude-specific guidance here.

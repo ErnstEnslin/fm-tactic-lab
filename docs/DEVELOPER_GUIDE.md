@@ -4,7 +4,7 @@ FM Tactic Lab helps visitors explore football simulation results. Overview, Expe
 
 To check migration history with Supabase CLI 3.8.0, run `npx supabase migration list --remote` and compare the local and remote versions. Use `npx supabase db push --remote --dry-run` to preview pending files. Matching versions alone cannot verify access policies or detect manual schema edits.
 
-Read the [requirements](REQUIREMENTS.md) and [test matrix](TESTING.md).
+See the [requirements](REQUIREMENTS.md), [architecture](ARCHITECTURE.md) and [test matrix](TESTING.md).
 
 ## Owner desk
 
@@ -20,6 +20,8 @@ Sign in at `/login` with a provisioned owner account. Once verified, **Admin** r
 The [form](../src/components/admin/editor.tsx) uses React useActionState, controlled inputs and a focused error summary. Native resets are suppressed so failed submissions retain dropdown values. Dirty forms warn on reload and ordinary link navigation. Browser history navigation can still discard a draft. There is no autosave or conflict detection between tabs.
 
 The [Server Action](../src/app/admin/actions.ts) checks owner membership, validates its target and rejects duplicate fields. The [run service](../src/lib/services/runs.ts) loads existing checkpoint types and passes plain fields to [Zod validation](../src/lib/domain/editor.ts). Blank numeric inputs become null before conversion. Zero is recorded. A blank new stage is omitted, while clearing an existing one sends explicit nulls. Existing rows are never deleted. The [repository](../src/lib/data/admin.ts) calls the [transactional RPC](../supabase/migrations/20261228000200_save_run.sql) once with the owner's client. Revalidation and navigation follow a successful save.
+
+**Transaction boundaries.** The service coordinates the save and PostgreSQL guarantees atomicity. The [action tests](../tests/unit/admin.test.ts) intercept the SDK transport to confirm a single RPC. The [database tests](../tests/integration/database.test.ts) deliberately fail the second checkpoint and verify the original run and January values survived. These test different guarantees.
 
 **Security checks.** The [owner access tests](../tests/unit/owner-access.test.ts) simulate Auth and membership responses to exercise the guard and the private navigation response. The [action tests](../tests/unit/admin.test.ts) check that every submission calls the guard. The local database suite runs the actual migrations using simulated identities. None of these tests establishes live Supabase cookie renewal or direct PostgREST permissions. Before release, repeat the [staging checks](TESTING.md#security--integration-release-blocker) using separate sessions. For denied updates, confirm the original values from the owner session even when the request reports success.
 
@@ -37,6 +39,8 @@ The owner confirmed the original formation. The fixture uses Brentford — Stand
 - [LiveFilters](../src/components/analytics/live-filters.tsx) reads the whole form, omits project defaults and clears slots on project change. History restores the validated selections. The [Compare page](../src/app/compare/page.tsx) computes the full project summary before selecting chart and table rows. Only chart values and labels cross into the interactive chart. A dashed line marks the reference when available.
 - Coverage counts eligible values out of all assigned runs. No eligible baseline means no delta. Lower GA and xGA are favourable, but the raw sign stays unchanged. The descriptive Overview toggle cannot include post-dismissal results here.
 - [Methodology](../src/app/methodology/page.tsx) records historical rules. [About](../src/app/about/page.tsx) links to the private repository and the three historical series. Its formation links and baseline example are static editorial content. Check them if project slugs or historical records change. Update the access note if the repository becomes public.
+
+**Baseline regression.** The [browser test](../tests/e2e/compare.spec.ts) checks that changing the selected configurations preserves the reference. Runs 1, 2, 3 and 6 scored 56, 57, 67 and 61 points. Replace configuration A with Controlled possession. Standard width should still show 49.00 − 60.25 = −11.25. Select only Shorter passing and Balanced defensive behaviour at season end to see two missing means. The January observations remain independently eligible where recorded.
 
 **Filter regression.** Choose January and xGA, switch to Farke, then Hzu. Farke has no comparison controls, so hidden form inputs retain the checkpoint and metric. Hzu should open with its own configurations and the same January xGA filters.
 
@@ -66,6 +70,8 @@ If VS Code cannot find npm after installing a version manager, reopen VS Code an
 ### Editorial theme
 
 See the [design system](DESIGN_SYSTEM.md) and [theme](../src/app/globals.css). The two Fontsource packages serve Anton and Fraunces locally. After pulling the dependency changes run `npm ci` before starting the app. [Floodlights](../public/floodlights.png) is an original AI-generated decorative illustration with empty alt text. The project, league and statistics come from the selected dataset.
+
+**Responsive layout.** Sample coverage sits below the configuration name to leave room for the mean and delta. The [shell test](../tests/e2e/shell.spec.ts) waits for the illustration and fonts and checks banner alignment and page width across six viewports up to 1890px. It checks 12px padding at both edges of highlighted rows in all four research tables and verifies focus styling on linked rows. For negative bars, Recharts draws the value below the bar. The chart reserves 22px when any visible value is negative. The test compares the bounds of −11.32 and Run 5 in [January xGD](http://localhost:3000/?checkpoint=january&metric=xgd) at 768px. Also check that the Hzu baseline stays on one line at 1024px and the full Hzu project name fits on Experiments at 320px.
 
 ### Architecture decision
 
@@ -114,7 +120,7 @@ See [data import](DATA_IMPORT.md) and [comparison rules](REQUIREMENTS.md#compari
 
 ## Verify a change
 
-Run these commands from the repository root. [Playwright](../playwright.config.ts) normally starts a dev server on port 3139. If this checkout is already running in development at `http://localhost:3000`, set `$env:PLAYWRIGHT_REUSE_DEV = "1"` before the browser suite to avoid a second dev lock. Clear it with `Remove-Item Env:PLAYWRIGHT_REUSE_DEV` afterwards.
+Run these commands from the repository root. The [CI workflow](../.github/workflows/ci.yml) runs the offline checks and production build. Browser checks require a configured app. [Playwright](../playwright.config.ts) normally starts a dev server on port 3139. If this checkout is already running in development at `http://localhost:3000`, set `$env:PLAYWRIGHT_REUSE_DEV = "1"` before the browser suite to avoid a second dev lock. Clear it with `Remove-Item Env:PLAYWRIGHT_REUSE_DEV` afterwards.
 
 ```powershell
 npm run lint
@@ -139,13 +145,15 @@ The channel setting selects installed Edge for this PowerShell session. For Play
 | [Research tests](../tests/unit/research.test.ts) | A missing observation changed a denominator, or a dismissal changed a mean. |
 | [Research journeys](../tests/e2e/research.spec.ts) | With the published historical data configured, check the chart, keyboard disclosure, filters, refresh, details and invalid links. |
 
-Run `npm test -- research` for offline analytics checks. Use `npm run test:e2e -- tests/e2e/research.spec.ts` with the settings above for read-only browser checks. The old preview and its custom disclosure tests were retired together.
+Run `npm test -- research` for offline analytics checks. Use `npm run test:e2e -- tests/e2e/research.spec.ts` with the settings above for read-only browser checks.
 
 ## Release verification
 
 Use the [release checklist](DEPLOYMENT.md) and [test matrix](TESTING.md). Run a separate staging checkout with its own ignored `.env.local` and matching staging URL and publishable key. Verify the project reference first. Do not start a staging check against an already running research server. The interactive scripts target 127.0.0.1 on port 3000. Stop any conflicting development server first.
 
 1. Start the isolated app on port 3000. Keep a published synthetic control and an unpublished one, each with a configuration, run and checkpoints. Test as anonymous, signed-in visitor and owner separately.
-2. Run `npm run test:non-admin` with the confirmed visitor and `npm run test:refresh` with the owner. Each opens a fresh browser for manual login. The ignored staging credentials file used for the one-off audit is optional. These scripts do not load it automatically.
+2. Run `npm run test:non-admin` with the confirmed visitor and `npm run test:refresh` with the owner. Each opens a fresh browser for manual login.
 3. Repeat the direct API checks with a publishable client under each identity. Read back the records as owner. A successful request affecting zero rows can still mean access was denied. Check both checkpoints and the run after a deliberately invalid second checkpoint.
 4. Publish and hide a disposable project. Check the public overview and direct detail URL while signed in as owner. An unavailable streamed page can return HTTP 200. Inspect the heading and returned content as well as the status.
+
+**Session expiry.** In staging, open a run editor, clear the browser session and submit an edit. Expect a redirect to sign-in. Check the original scores from a separate owner session to verify that no change persisted.

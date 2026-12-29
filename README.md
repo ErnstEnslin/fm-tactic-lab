@@ -15,6 +15,8 @@ Explore 26 Football Manager simulation runs across three Brentford tactic studie
 - **Compare** — Standard width scored 49 points in one run, 11.25 below the baseline mean. Small samples and uncontrolled factors limit what this difference can tell us. Comparisons stay within a project.
 - **Owner desk** — A provisioned owner manages private projects, configurations, runs and publication. There is no public registration flow.
 
+![Compare shows Standard width at 49 points, 11.25 below the four-run baseline](docs/images/compare-1440.png)
+
 ## How it works
 
 ```mermaid
@@ -45,6 +47,8 @@ The historical series come from the owner's Google Sheets tracker. [Data mapping
 
 ## Verification
 
+[GitHub Actions](.github/workflows/ci.yml) checks pull requests targeting `main` and pushes to `main`. It runs the first six checks below with Node 24 and no Supabase credentials. Run the browser suite separately against a configured app.
+
 ```sh
 npm run lint
 npm run typecheck
@@ -59,6 +63,6 @@ The public Playwright journeys expect the published historical series. See the [
 
 ## Project ownership
 
-The owner ran and recorded the experiments, defined the checkpoint and dismissal rules, selected the design and reviewed the implementation. Codex assisted with code, tests, documentation and verification. The [developer guide](docs/DEVELOPER_GUIDE.md) traces decisions and limitations.
+I ran the simulations, defined the research rules, selected the design and reviewed the implementation. My code contributions include metric variants, navigation matching, recovery links and additional tests. Codex assisted with code, tests, documentation and verification. The [developer guide](docs/DEVELOPER_GUIDE.md) traces decisions and limitations.
 
 Independent fan-made analytics. Not affiliated with Sports Interactive or SEGA.

@@ -28,11 +28,14 @@ Only owners receive membership. Keep self-registration disabled. Set site URL an
 
 ## GitHub
 
-Review the branch diff, screenshots, tracked files and repository history for private material. Run the [release gates](TESTING.md) and resolve outstanding findings. After owner approval, commit the reviewed files, push the feature branch, review the pull request and merge to main. Public visibility and deployment require separate approval. Keep CI independent of production credentials.
+1. Review the diff and untracked files, including new screenshots and workflow files. Run the [release checks](TESTING.md) locally.
+2. After owner approval, push the feature branch and open a pull request targeting `main`. The first feature-branch push alone does not trigger [CI](../.github/workflows/ci.yml). Opening the pull request triggers the `verify` job. Check the result and record browser checks separately before merging.
+3. A failing check blocks a merge only when repository rules require it. A push to `main` runs CI again.
+4. Before making the repository public, review all remote branches, author and committer details, historical files and Actions logs. Removing a file from the current tree leaves earlier versions in history. Public visibility and deployment require separate approval.
 
 ## Vercel
-- Import GitHub repository through Vercel as Next.js project, choose correct root and Node version, use npm lockfile. Add public env variables above for correct environment (Production points to production, Preview to staging where available). Keep preview deployments isolated from research. Redeploy after env changes.
-- Confirm Supabase public read/RLS and admin protection before exposing app. Validate correct deployment hostname, auth redirects if applicable, cookies, and environment settings. If using one database for MVP, disable preview admin mutations or restrict preview access; avoid production integration tests.
+- Import the GitHub repository as a Next.js project using Node 24 and the npm lockfile. Set the two public variables above separately for each environment. Production uses the research project. Preview uses isolated staging. Redeploy after environment changes.
+- Confirm public reads, RLS and admin protection before exposing the app. Validate the deployment hostname, Auth redirects, cookies and preview access controls. Keep mutation tests in staging.
 - Check build logs and runtime errors, incognito desktop/mobile public dashboard, /compare, run details, project filters and owner sign-in/out. Verify secret scan and use read-only smoke tests on real production. Confirm live link and GitHub link in README/About; do not claim successful deployment until observed.
 - To undo app release, use Vercel rollback to previous known good deployment; database changes are separate and may require forward-fix migration/backups. Keep migrations backward compatible where practical, export research data before risky edits.
 

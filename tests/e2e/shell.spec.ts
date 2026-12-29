@@ -12,13 +12,15 @@ test("layout and keyboard navigation", async ({ page }) => {
 
   for (const width of [320, 375, 768, 1024, 1440, 1890]) {
     await page.setViewportSize({ width, height: 850 });
-    // A vertical scrollbar can reduce the space available for page content.
-    const { scrollWidth, clientWidth } = await page.evaluate(() => ({
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
-    }));
-
-    expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+    // Responsive charts can still have their previous width on the first frame.
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const root = document.documentElement;
+          return root.scrollWidth - root.clientWidth;
+        }),
+      )
+      .toBeLessThanOrEqual(0);
     const banner = await page.locator(".project-banner").boundingBox();
     const board = await page
       .getByRole("region", { name: "Project totals" })
