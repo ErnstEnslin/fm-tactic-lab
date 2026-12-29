@@ -35,17 +35,7 @@ export async function Research({
   children: (data: Dataset, f: Filters) => React.ReactNode;
 }) {
   const params = await query;
-  if (Object.entries(params).some(isDefault))
-    redirect(
-      researchUrl(
-        compare ? "/compare" : experiments ? "/experiments" : "/",
-        params,
-      ),
-    );
   const projects = await publishedProjects();
-  const slug = params.project ?? defaults.project;
-  const selected = projects.find((p) => p.slug === slug);
-  const data = selected && (await publishedDataset(selected.slug));
   if (!projects.length)
     return (
       <Placeholder
@@ -55,16 +45,32 @@ export async function Research({
         linkLabel="Research methodology"
       />
     );
+
+  const preferred =
+    projects.find((p) => p.slug === defaults.project) ??
+    projects.find((p) => p.provenance === "historical") ??
+    projects[0];
+  const selected =
+    params.project === undefined
+      ? preferred
+      : projects.find((p) => p.slug === params.project);
+
+  // Shortening an unpublished default slug would silently switch datasets.
+  if (selected && Object.entries(params).some(isDefault))
+    redirect(
+      researchUrl(
+        compare ? "/compare" : experiments ? "/experiments" : "/",
+        params,
+      ),
+    );
+
+  const data = selected && (await publishedDataset(selected.slug));
   if (!data)
     return (
       <Placeholder
         title="Project unavailable"
         message="This project is unknown or unpublished."
-        href={researchUrl("/", {
-          project: (
-            projects.find((p) => p.provenance === "historical") ?? projects[0]
-          ).slug,
-        })}
+        href={researchUrl("/", { project: preferred.slug })}
         linkLabel="Open published research"
       />
     );
