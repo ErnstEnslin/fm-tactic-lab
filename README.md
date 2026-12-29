@@ -4,7 +4,7 @@
 
 Explore 26 Football Manager simulation runs across three Brentford tactic studies. Pick a checkpoint, inspect an individual run or compare configurations against their own baseline. The dashboard shows how many observations support each result.
 
-**Release status** · Local application with published research data. Public deployment is pending. [Testing and release checks](docs/TESTING.md)
+**[Explore the live dashboard](https://fm-tactic-lab.vercel.app)** · No account required · [Testing and release checks](docs/TESTING.md)
 
 ![Desktop overview showing four baseline runs averaging 60.25 points and 12 eligible finals](docs/images/overview-1440.png)
 
